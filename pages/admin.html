@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-v2-32x32.png" />
+  <link rel="icon" href="../assets/favicons/favicon-v2.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-v2-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-v2-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicons/favicon-v2-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/favicon-v2-apple-touch-icon.png" />
+  <title>Admin Panel — KINU</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8', sand: '#FFFFFF', charcoal: '#141414', muted: '#5C5A55',
+            terracotta: '#FF7A1A', terracottaDark: '#C85A32',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/admin-xp.css" />
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-terracotta selection:text-white" data-page="admin">
+
+  <div id="admin-login" class="min-h-screen flex items-center justify-center px-4 bg-charcoal">
+    <div class="w-full max-w-md bg-ivory rounded-3xl p-7 sm:p-10 shadow-2xl space-y-6">
+      <div class="text-center">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-charcoal text-terracotta text-xl mb-4">
+          <i class="fa-solid fa-lock"></i>
+        </span>
+        <h1 class="font-serif text-3xl font-semibold text-charcoal">Owner Access</h1>
+        <p class="text-xs sm:text-sm text-muted mt-1">Owner access only</p>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <input id="admin-password-input" type="password" required placeholder="Enter admin password"
+          class="w-full px-4 py-3 text-sm bg-sand border border-charcoal/15 rounded-xl focus:outline-none focus:border-terracotta" />
+        <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition">
+          Open Admin Panel
+        </button>
+      </form>
+      <a href="../index.html" class="block text-center text-xs text-muted hover:text-terracotta">Back to Store</a>
+    </div>
+  </div>
+
+  <div id="admin-shell" class="hidden min-h-screen">
+    <header class="sticky top-0 z-40 bg-charcoal text-ivory border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-terracotta flex items-center justify-center shrink-0"><i class="fa-solid fa-gauge-high"></i></span>
+          <div class="min-w-0">
+            <p class="font-serif text-lg font-semibold leading-none truncate">KINU Admin</p>
+            <p class="admin-header-sub text-[10px] uppercase tracking-[0.2em] text-terracotta mt-1">Owner Control Panel</p>
+          </div>
+        </div>
+        <div class="admin-header-actions flex items-center gap-2">
+          <a href="../index.html" class="admin-view-store px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition">View Store</a>
+          <button id="admin-logout-btn" class="px-3 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-xs font-semibold transition">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <aside class="lg:col-span-3">
+        <nav id="admin-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 sticky top-20">
+          <button data-tab="dashboard" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-charcoal text-ivory"><i class="fa-solid fa-chart-line w-5"></i> Dashboard</button>
+          <button data-tab="logs" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-eye w-5"></i> Logs</button>
+          <button data-tab="orders" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-boxes-stacked w-5"></i> Orders</button>
+          <button data-tab="bulk" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-handshake w-5"></i> Bulk Inquiries</button>
+          <button data-tab="complaints" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-triangle-exclamation w-5"></i> Complaints</button>
+          <button data-tab="products" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-shirt w-5"></i> Products</button>
+          <button data-tab="sliders" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-images w-5"></i> Sliders</button>
+          <button data-tab="categories" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-layer-group w-5"></i> Categories</button>
+          <button data-tab="sections" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-toggle-on w-5"></i> Sections</button>
+          <button data-tab="footer" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-shoe-prints w-5"></i> Footer</button>
+          <button data-tab="general" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-gear w-5"></i> General</button>
+          <button data-tab="data" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-database w-5"></i> Data</button>
+          <button data-tab="analytics" class="admin-tab px-4 py-3 rounded-xl text-left text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10"><i class="fa-solid fa-chart-pie w-5"></i> Analytics</button>
+        </nav>
+      </aside>
+
+      <main class="lg:col-span-9 space-y-6">
+        <section id="admin-tab-dashboard" class="admin-panel space-y-6">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">Sales Dashboard</h2>
+            <p class="text-xs sm:text-sm text-muted">Live COD performance stored on this device.</p>
+          </div>
+          <div id="dashboard-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+          <div class="bg-sand/60 p-5 rounded-2xl border border-charcoal/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-serif text-xl font-semibold">Revenue Flow</h3>
+                <p class="text-[11px] text-muted">Last 7 COD orders, animated from saved order value.</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-charcoal text-ivory text-[10px] uppercase tracking-wider">Live</span>
+            </div>
+            <div id="sales-graph" class="min-h-56"></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-sand/60 p-5 rounded-2xl border border-charcoal/10">
+              <h3 class="font-serif text-xl font-semibold mb-4">Top Selling Products</h3>
+              <div id="dashboard-top-products" class="space-y-3"></div>
+            </div>
+            <div class="bg-sand/60 p-5 rounded-2xl border border-charcoal/10">
+              <h3 class="font-serif text-xl font-semibold mb-4">Recent Orders</h3>
+              <div id="dashboard-recent-orders" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin-tab-orders" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Orders</h2>
+              <p class="text-xs sm:text-sm text-muted">Change status and send confirmation to customer WhatsApp.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="admin-order-filter" class="px-4 py-2.5 text-xs bg-ivory border border-charcoal/15 rounded-xl">
+                <option value="all">All Orders</option>
+                <option value="pending">Pending</option>
+                <option value="delivered">Delivered</option>
+              </select>
+              <button id="admin-delete-all-orders-btn" type="button" class="px-4 py-2.5 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete All Orders</button>
+            </div>
+          </div>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </section>
+
+        <section id="admin-tab-bulk" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Bulk Inquiries</h2>
+              <p class="text-xs sm:text-sm text-muted">Review bulk requests submitted from KINU AI.</p>
+            </div>
+            <button id="admin-delete-all-bulk-btn" type="button" class="px-4 py-2.5 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete All Inquiries</button>
+          </div>
+          <div id="admin-bulk-list" class="space-y-3"></div>
+        </section>
+
+        <section id="admin-tab-complaints" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Complaints</h2>
+              <p class="text-xs sm:text-sm text-muted">Review complaints submitted through KINU AI.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="admin-complaint-filter" class="px-4 py-2.5 text-xs bg-ivory border border-charcoal/15 rounded-xl">
+                <option value="all">All Complaints</option>
+                <option value="New">New</option>
+                <option value="In Review">In Review</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <button id="admin-delete-all-complaints-btn" type="button" class="px-4 py-2.5 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete All Complaints</button>
+            </div>
+          </div>
+          <div id="admin-complaints-list" class="space-y-3"></div>
+        </section>
+
+        <section id="admin-tab-products" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Products</h2>
+              <p class="text-xs sm:text-sm text-muted">Add, edit, or remove catalog products.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="admin-products-delete-selected-btn" type="button" class="admin-bulk-delete px-4 py-2.5 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete Selected</button>
+              <button id="admin-product-add-btn" type="button" class="px-4 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Product</button>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="admin-products-select-all" type="checkbox" class="w-4 h-4 accent-terracotta" /> Select all products</label>
+          <div id="admin-product-form-wrap" class="hidden">
+          <form id="admin-product-form" class="bg-sand/60 p-5 rounded-2xl border border-charcoal/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="admin-label">ID (auto)</label><input id="product-id" type="number" readonly class="admin-input bg-charcoal/5" /></div>
+            <div><label class="admin-label">Name</label><input id="product-name" type="text" required class="admin-input" /></div>
+            <div><label class="admin-label">Category</label><input id="product-category" type="text" required class="admin-input" /></div>
+            <div><label class="admin-label">SKU</label><input id="product-sku" type="text" required class="admin-input" /></div>
+            <div><label class="admin-label">Base Price</label><input id="product-base-price" type="number" required class="admin-input" /></div>
+            <div><label class="admin-label">Compare Price (optional)</label><input id="product-compare-price" type="number" class="admin-input" /></div>
+            <div><label class="admin-label">Badge</label><input id="product-badge" type="text" class="admin-input" /></div>
+            <div class="flex flex-wrap items-end gap-4 pb-1">
+              <label class="flex items-center gap-2 text-xs font-semibold"><input id="product-featured" type="checkbox" class="accent-terracotta" /> Featured</label>
+              <label class="flex items-center gap-2 text-xs font-semibold"><input id="product-new" type="checkbox" class="accent-terracotta" /> New</label>
+              <label class="flex items-center gap-2 text-xs font-semibold"><input id="product-in-stock" type="checkbox" checked class="accent-emerald-700" /> In Stock</label>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="admin-label">Product Images</label>
+              <input id="product-images" type="hidden" />
+              <div id="product-upload-previews" class="admin-upload-preview"></div>
+              <button id="product-image-add-btn" type="button" class="admin-upload-box"><i class="fa-solid fa-image mr-2"></i> Upload Images</button>
+              <input id="product-image-upload" type="file" accept="image/*" multiple class="hidden" />
+            </div>
+            <div class="sm:col-span-2"><label class="admin-label">Description</label><textarea id="product-description" rows="2" class="admin-input"></textarea></div>
+            <div class="sm:col-span-2"><label class="admin-label">Fabric &amp; Craftsmanship Text</label><textarea id="product-fabric-text" rows="2" placeholder="Heavyweight combed cotton with a soft brushed finish." class="admin-input"></textarea><p class="text-[10px] text-muted mt-1">Shown above the craft bullets on the product page.</p></div>
+            <div class="sm:col-span-2"><label class="admin-label">Craft Points</label><input id="product-craft-points" type="text" placeholder="Pre-shrunk fabric, Double-needle seams, Custom hardware" class="admin-input" /><p class="text-[10px] text-muted mt-1">Separate points with commas.</p></div>
+            <div class="sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="admin-label">Variants</label>
+                <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-charcoal cursor-pointer">
+                  <input type="checkbox" id="admin-variants-enabled" class="w-4 h-4 accent-terracotta" checked />
+                  Enable variants for this product
+                </label>
+              </div>
+              <div id="admin-variant-groups" class="space-y-4 mt-2">
+                <div data-variant-group="color" class="rounded-xl border border-charcoal/10 overflow-hidden">
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-sand/60">
+                    <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-charcoal cursor-pointer">
+                      <input type="checkbox" data-variant-group-toggle="colors" class="w-4 h-4 accent-terracotta" />
+                      Color
+                    </label>
+                    <button type="button" data-add-variant="colors" class="px-3 py-1.5 rounded-full bg-sand text-charcoal text-[11px] font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Color</button>
+                  </div>
+                  <div data-variant-group-body="colors" class="overflow-x-auto hidden">
+                    <table class="w-full text-left text-xs">
+                      <thead class="bg-sand text-charcoal font-semibold">
+                        <tr><th class="p-2">Color</th><th class="p-2">Hex</th><th class="p-2">Price (PKR)</th><th class="p-2">Code</th><th class="p-2 w-12"></th></tr>
+                      </thead>
+                      <tbody id="admin-colors-rows-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div data-variant-group="age" class="rounded-xl border border-charcoal/10 overflow-hidden">
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-sand/60">
+                    <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-charcoal cursor-pointer">
+                      <input type="checkbox" data-variant-group-toggle="ages" class="w-4 h-4 accent-terracotta" checked />
+                      Age
+                    </label>
+                    <button type="button" data-add-variant="ages" class="px-3 py-1.5 rounded-full bg-sand text-charcoal text-[11px] font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Age</button>
+                  </div>
+                  <div data-variant-group-body="ages" class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                      <thead class="bg-sand text-charcoal font-semibold">
+                        <tr><th class="p-2">Age</th><th class="p-2">Price (PKR)</th><th class="p-2">Code</th><th class="p-2 w-12"></th></tr>
+                      </thead>
+                      <tbody id="admin-ages-rows-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div data-variant-group="size" class="rounded-xl border border-charcoal/10 overflow-hidden">
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-sand/60">
+                    <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-charcoal cursor-pointer">
+                      <input type="checkbox" data-variant-group-toggle="sizes" class="w-4 h-4 accent-terracotta" />
+                      Size
+                    </label>
+                    <button type="button" data-add-variant="sizes" class="px-3 py-1.5 rounded-full bg-sand text-charcoal text-[11px] font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Size</button>
+                  </div>
+                  <div data-variant-group-body="sizes" class="overflow-x-auto hidden">
+                    <table class="w-full text-left text-xs">
+                      <thead class="bg-sand text-charcoal font-semibold">
+                        <tr><th class="p-2">Size</th><th class="p-2">Price (PKR)</th><th class="p-2">Code</th><th class="p-2 w-12"></th></tr>
+                      </thead>
+                      <tbody id="admin-sizes-rows-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div data-variant-group="pack" class="rounded-xl border border-charcoal/10 overflow-hidden">
+                  <div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-sand/60">
+                    <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-charcoal cursor-pointer">
+                      <input type="checkbox" data-variant-group-toggle="packs" class="w-4 h-4 accent-terracotta" />
+                      Pack
+                    </label>
+                    <button type="button" data-add-variant="packs" class="px-3 py-1.5 rounded-full bg-sand text-charcoal text-[11px] font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Pack</button>
+                  </div>
+                  <div data-variant-group-body="packs" class="overflow-x-auto hidden">
+                    <table class="w-full text-left text-xs">
+                      <thead class="bg-sand text-charcoal font-semibold">
+                        <tr><th class="p-2">Pack</th><th class="p-2">Price (PKR)</th><th class="p-2">Code</th><th class="p-2 w-12"></th></tr>
+                      </thead>
+                      <tbody id="admin-packs-rows-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[10px] text-muted mt-1">Enable only the groups you need. Enter the full price for each option. Leave blank or 0 to use the base price. Price differences from multiple groups add to the base price.</p>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap gap-2">
+              <button type="submit" class="px-5 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Product</button>
+              <button type="button" id="admin-product-reset-btn" class="px-5 py-3 rounded-full bg-sand text-charcoal text-xs font-semibold">Reset Form</button>
+              <button type="button" id="admin-product-close-btn" class="px-5 py-3 rounded-full bg-terracotta text-white text-xs font-semibold"><i class="fa-solid fa-xmark mr-1"></i> Close</button>
+            </div>
+          </form>
+          </div>
+          <div id="admin-products-list" class="space-y-3"></div>
+        </section>
+
+        <section id="admin-tab-sliders" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Homepage Sliders</h2>
+              <p class="text-xs sm:text-sm text-muted">Fill each slide field. No JSON needed.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="admin-slides-delete-selected-btn" type="button" class="admin-bulk-delete px-4 py-2.5 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete Selected</button>
+              <button id="admin-slide-add-btn" type="button" class="px-4 py-2.5 rounded-full bg-sand text-charcoal text-xs font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Slide</button>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="admin-slides-select-all" type="checkbox" class="w-4 h-4 accent-terracotta" /> Select all slides</label>
+          <div id="admin-sliders-list" class="space-y-4"></div>
+          <button id="admin-sliders-save-btn" type="button" class="px-5 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Sliders</button>
+        </section>
+
+        <section id="admin-tab-categories" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Categories</h2>
+              <p class="text-xs sm:text-sm text-muted">Add or remove shop departments.</p>
+            </div>
+            <button id="admin-categories-delete-selected-btn" type="button" class="admin-bulk-delete px-4 py-2.5 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete Selected</button>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="admin-categories-select-all" type="checkbox" class="w-4 h-4 accent-terracotta" /> Select all categories</label>
+          <form id="admin-category-form" class="bg-sand/60 p-5 rounded-2xl border border-charcoal/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="category-name" required placeholder="Category name" class="admin-input" />
+            <input id="category-label" required placeholder="Small label" class="admin-input" />
+            <div class="sm:col-span-2">
+              <label class="admin-label">Category Image</label>
+              <input id="category-image" type="hidden" />
+              <div id="category-image-preview" class="admin-single-preview"></div>
+              <button id="category-image-add-btn" type="button" class="admin-upload-box"><i class="fa-solid fa-image mr-2"></i> Upload Image</button>
+              <input id="category-image-upload" type="file" accept="image/*" class="hidden" />
+            </div>
+            <button type="submit" class="sm:col-span-2 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold">Add Category</button>
+          </form>
+          <div id="admin-categories-list" class="space-y-3"></div>
+        </section>
+
+        <section id="admin-tab-sections" class="admin-panel hidden space-y-5">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">Enable / Disable Sections</h2>
+            <p class="text-xs sm:text-sm text-muted">Changes apply to the storefront immediately.</p>
+          </div>
+          <div id="admin-sections-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <section id="admin-tab-footer" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Footer Sections</h2>
+              <p class="text-xs sm:text-sm text-muted">Fill columns and links directly. No JSON needed.</p>
+            </div>
+            <button id="admin-footer-column-add-btn" type="button" class="px-4 py-2.5 rounded-full bg-sand text-charcoal text-xs font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add Column</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="admin-label">Footer Description</label><textarea id="admin-footer-description" rows="3" class="admin-input"></textarea></div>
+            <div><label class="admin-label">Copyright</label><textarea id="admin-footer-copyright" rows="3" class="admin-input"></textarea></div>
+          </div>
+          <div id="admin-footer-columns" class="space-y-4"></div>
+          <button id="admin-footer-save-btn" type="button" class="px-5 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Footer</button>
+        </section>
+
+        <section id="admin-tab-general" class="admin-panel hidden space-y-5">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">General Settings</h2>
+            <p class="text-xs sm:text-sm text-muted">Brand, top banner, favicon, WhatsApp number, password.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-sand/60 p-5 rounded-2xl border border-charcoal/10">
+            <div><label class="admin-label">Brand Name</label><input id="admin-brand-name" class="admin-input" /></div>
+            <div><label class="admin-label">Brand Subtitle</label><input id="admin-brand-sub" class="admin-input" /></div>
+            <div class="sm:col-span-2"><label class="admin-label">Top Banner</label><textarea id="admin-top-banner" rows="2" class="admin-input"></textarea></div>
+            <div class="sm:col-span-2 space-y-3 rounded-2xl border border-charcoal/10 bg-ivory/70 p-4">
+              <p class="text-xs font-semibold text-charcoal">Homepage Promise Strip</p>
+              <p class="text-[10px] text-muted">Edit the three small notes shown under the hero slider. Use a Font Awesome icon name, for example fa-truck-fast.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.6fr_1fr] gap-2">
+                <input id="admin-philosophy-title-1" class="admin-input" placeholder="First title" />
+                <input id="admin-philosophy-text-1" class="admin-input" placeholder="First short text" />
+                <input id="admin-philosophy-icon-1" class="admin-input" placeholder="fa-truck-fast" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.6fr_1fr] gap-2">
+                <input id="admin-philosophy-title-2" class="admin-input" placeholder="Second title" />
+                <input id="admin-philosophy-text-2" class="admin-input" placeholder="Second short text" />
+                <input id="admin-philosophy-icon-2" class="admin-input" placeholder="fa-scissors" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.6fr_1fr] gap-2">
+                <input id="admin-philosophy-title-3" class="admin-input" placeholder="Third title" />
+                <input id="admin-philosophy-text-3" class="admin-input" placeholder="Third short text" />
+                <input id="admin-philosophy-icon-3" class="admin-input" placeholder="fa-arrows-rotate" />
+              </div>
+            </div>
+            <div class="sm:col-span-2 space-y-3 rounded-2xl border border-charcoal/10 bg-ivory/70 p-4">
+              <p class="text-xs font-semibold text-charcoal">Product Detail Panels</p>
+              <p class="text-[10px] text-muted">Shown on every product page: Fabric &amp; Craftsmanship, COD &amp; Exchange Policy.
+</p>
+              <div class="grid grid-cols-1 gap-2">
+                <input id="admin-craft-point-1" class="admin-input" placeholder="Craft point 1" />
+                <input id="admin-craft-point-2" class="admin-input" placeholder="Craft point 2" />
+                <input id="admin-craft-point-3" class="admin-input" placeholder="Craft point 3" />
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <input id="admin-size-fit-1" class="admin-input" placeholder="Fit 1" />
+                <input id="admin-size-chest-1" class="admin-input" placeholder="Chest" />
+                <input id="admin-size-length-1" class="admin-input" placeholder="Length" />
+                <input id="admin-size-shoulder-1" class="admin-input" placeholder="Shoulder" />
+                <input id="admin-size-fit-2" class="admin-input" placeholder="Fit 2" />
+                <input id="admin-size-chest-2" class="admin-input" placeholder="Chest" />
+                <input id="admin-size-length-2" class="admin-input" placeholder="Length" />
+                <input id="admin-size-shoulder-2" class="admin-input" placeholder="Shoulder" />
+                <input id="admin-size-fit-3" class="admin-input" placeholder="Fit 3" />
+                <input id="admin-size-chest-3" class="admin-input" placeholder="Chest" />
+                <input id="admin-size-length-3" class="admin-input" placeholder="Length" />
+                <input id="admin-size-shoulder-3" class="admin-input" placeholder="Shoulder" />
+              </div>
+              <div><label class="admin-label">COD Text</label><textarea id="admin-cod-text" rows="2" class="admin-input"></textarea></div>
+              <div><label class="admin-label">Exchange Text</label><textarea id="admin-exchange-text" rows="2" class="admin-input"></textarea></div>
+            </div>
+            <div class="sm:col-span-2 space-y-3 rounded-2xl border border-charcoal/10 bg-ivory/70 p-4">
+              <div class="flex flex-wrap gap-4">
+                <label class="flex items-center gap-2 text-xs font-semibold"><input id="admin-delivery-mode-free" type="radio" name="admin-delivery-mode" value="free" class="accent-emerald-700" /> Free delivery on every order</label>
+                <label class="flex items-center gap-2 text-xs font-semibold"><input id="admin-delivery-mode-charge" type="radio" name="admin-delivery-mode" value="charge" checked class="accent-terracotta" /> Charge delivery per order</label>
+              </div>
+              <div id="admin-delivery-charge-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="admin-label">Delivery Charge (Rs.)</label><input id="admin-delivery-charge" type="number" min="0" step="1" class="admin-input" /><p class="text-[10px] text-muted mt-1">Added once to every order below the free threshold.</p></div>
+                <div><label class="admin-label">Free Delivery Above (Rs.)</label><input id="admin-free-threshold" type="number" min="0" step="1" class="admin-input" /><p class="text-[10px] text-muted mt-1">Example: enter 5000 for free delivery above Rs. 5,000. Enter 0 to always charge.</p></div>
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="admin-label">Favicon Image</label>
+              <input id="admin-favicon" type="hidden" />
+              <div id="admin-favicon-preview" class="admin-single-preview"></div>
+              <button id="admin-favicon-add-btn" type="button" class="admin-upload-box"><i class="fa-solid fa-image mr-2"></i> Upload Favicon</button>
+              <input id="admin-favicon-upload" type="file" accept="image/*" class="hidden" />
+            </div>
+            <div><label class="admin-label">Business WhatsApp</label><input id="admin-whatsapp" class="admin-input" /></div>
+            <div><label class="admin-label">Current Password</label><input id="admin-old-password" type="password" placeholder="Required to change password" class="admin-input" /></div>
+            <div><label class="admin-label">New Password</label><input id="admin-new-password" type="password" placeholder="Leave blank to keep" class="admin-input" /></div>
+          </div>
+          <button id="admin-general-save-btn" class="px-5 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Settings</button>
+        </section>
+
+        <section id="admin-tab-data" class="admin-panel hidden space-y-5">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">Data Tools</h2>
+            <p class="text-xs sm:text-sm text-muted">Supabase data tools.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="admin-export-btn" class="px-5 py-3 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-download mr-1"></i> Export JSON</button>
+            <button id="admin-import-btn" class="px-5 py-3 rounded-full bg-sand text-charcoal text-xs font-semibold"><i class="fa-solid fa-upload mr-1"></i> Import JSON</button>
+            <input id="admin-import-file" type="file" accept="application/json" class="hidden" />
+            <button id="admin-clear-demo-data-btn" class="px-5 py-3 rounded-full bg-terracotta text-white text-xs font-semibold"><i class="fa-solid fa-broom mr-1"></i> Delete Demo Products &amp; Categories</button>
+            <button id="admin-delete-all-orders-data-btn" class="px-5 py-3 rounded-full bg-red-700 text-white text-xs font-semibold"><i class="fa-solid fa-trash mr-1"></i> Delete All Orders</button>
+            <button id="admin-optimize-images-btn" class="px-5 py-3 rounded-full bg-emerald-900 text-white text-xs font-semibold"><i class="fa-solid fa-gauge-high mr-1"></i> Optimize Images</button>
+            <button id="admin-migrate-images-btn" class="px-5 py-3 rounded-full bg-teal-800 text-white text-xs font-semibold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Move Images To Bucket</button>
+            <button id="admin-reset-site-btn" class="px-5 py-3 rounded-full bg-terracotta text-white text-xs font-semibold"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Site</button>
+          </div>
+          <p class="text-xs text-muted">Orders, products, categories, and settings stay saved in Supabase.</p>
+        </section>
+
+        <section id="admin-tab-logs" class="admin-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-3xl font-semibold">Visitor Logs</h2>
+              <p class="text-xs sm:text-sm text-muted">Live visitors, product views, country and device data.</p>
+            </div>
+            <button id="logs-refresh-btn" type="button" class="px-4 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-semibold"><i class="fa-solid fa-rotate mr-1"></i> Refresh Logs</button>
+          </div>
+          <div id="logs-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3">
+              <h3 class="font-serif text-xl font-semibold">Most Viewed Products</h3>
+              <div id="logs-top-products" class="space-y-2"></div>
+            </div>
+            <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3">
+              <h3 class="font-serif text-xl font-semibold">Visitors By Country</h3>
+              <div id="logs-countries" class="space-y-2"></div>
+            </div>
+          </div>
+          <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3">
+            <h3 class="font-serif text-xl font-semibold">Devices &amp; Browsers</h3>
+            <div id="logs-devices" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+          <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3 overflow-x-auto">
+            <h3 class="font-serif text-xl font-semibold">Recent Activity</h3>
+            <div id="logs-events"></div>
+          </div>
+          <p class="text-xs text-muted">Country and city come from a coarse IP lookup. Raw IP addresses are not stored. Logs refresh automatically while this tab stays open.</p>
+        </section>
+
+        <section id="admin-tab-analytics" class="admin-panel hidden space-y-5">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">Advanced Analytics</h2>
+            <p class="text-xs sm:text-sm text-muted">Orders, revenue and product performance from this device.</p>
+          </div>
+          <div id="analytics-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3">
+              <h3 class="font-serif text-xl font-semibold">Daily Revenue (Last 7 Days)</h3>
+              <div id="analytics-daily" class="space-y-2"></div>
+            </div>
+            <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3">
+              <h3 class="font-serif text-xl font-semibold">Orders By Status</h3>
+              <div id="analytics-status" class="space-y-2"></div>
+            </div>
+          </div>
+          <div class="admin-card p-5 rounded-2xl border border-charcoal/10 space-y-3">
+            <h3 class="font-serif text-xl font-semibold">Best Sellers</h3>
+            <div id="analytics-top-products" class="space-y-3"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script src="../js/slider.js"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

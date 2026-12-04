@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-v2-32x32.png" />
+  <link rel="icon" href="assets/favicons/favicon-v2.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-v2-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicons/favicon-v2-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicons/favicon-v2-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/favicon-v2-apple-touch-icon.png" />
+  <title>KINU</title>
+  <meta name="description" content="KINU is a Pakistani fashion store offering premium ready-to-wear outfits, unstitched fabrics, and COD delivery." />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KINU" />
+  <meta property="og:title" content="KINU | Contemporary Editorial Fashion" />
+  <meta property="og:description" content="Shop premium Pakistani fashion at KINU. Ready-to-wear outfits, unstitched fabrics, and cash on delivery." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KINU | Contemporary Editorial Fashion" />
+  <meta name="twitter:description" content="Shop premium Pakistani fashion at KINU. Ready-to-wear outfits, unstitched fabrics, and cash on delivery." />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"KINU","description":"Pakistani fashion store offering premium ready-to-wear outfits and unstitched fabrics.","telephone":"+92 335 0060190","sameAs":["https://wa.me/923350060190"]},{"@type":"WebSite","name":"KINU","inLanguage":"en"}]}
+  </script>
+  <!-- Google Fonts: Inter & Cormorant Garamond for Editorial Contrast -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8',
+            sand: '#FFFFFF',
+            charcoal: '#141414',
+            muted: '#5C5A55',
+            terracotta: '#FF7A1A',
+            terracottaDark: '#C85A32',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- Top Announcement Strip -->
+  <div data-section="banner" data-top-banner class="bg-charcoal text-ivory text-[10px] sm:text-xs tracking-wider sm:tracking-widest uppercase py-2 px-3 sm:py-2.5 sm:px-4 text-center font-medium">
+    Complimentary Nationwide COD Delivery on Orders Over Rs. 5,000 &bull; Open-Parcel Inspection Available
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-charcoal/10 transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-1.5 sm:gap-4">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 sm:p-2.5 shrink-0 rounded-xl text-charcoal hover:bg-charcoal/5 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+
+        <!-- Brand Logo & Subtitle -->
+        <a href="#home" class="flex flex-col items-start group shrink-0">
+          <span data-brand-main class="font-serif text-[16px] min-[380px]:text-xl sm:text-[25px] font-bold tracking-[0.06em] min-[380px]:tracking-[0.14em] leading-none text-ivory group-hover:text-terracotta transition-colors">
+            KINU
+          </span>
+          <span data-brand-sub class="text-[8px] min-[380px]:text-[9px] sm:text-[10px] font-semibold tracking-[0.08em] text-terracotta mt-1">
+            Kharidari Is Now Unlimited.
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-charcoal/85">
+          <a href="#new-arrivals" class="hover:text-terracotta transition-colors py-1">New Arrivals</a>
+          <a href="#featured" class="hover:text-terracotta transition-colors py-1">Featured</a>
+          <a href="pages/all-products.html" class="hover:text-terracotta transition-colors py-1">All Products</a>
+          <a href="pages/orders.html" class="hover:text-terracotta transition-colors py-1">My Orders</a>
+        </nav>
+
+        <!-- Search Input, My Orders & Cart Action -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Search Input (Desktop & Tablet) -->
+          <div class="relative hidden md:block">
+            <input
+              id="nav-search-input"
+              type="text"
+              placeholder="Search pieces..."
+              class="w-40 lg:w-52 pl-9 pr-3 py-2 text-sm bg-sand/80 border border-charcoal/10 rounded-full placeholder:text-muted/70 focus:outline-none focus:border-terracotta focus:bg-white transition-all"
+            />
+            <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </div>
+
+          <!-- Track / My Orders Button -->
+          <button
+            id="open-orders-btn"
+            aria-label="Track My Orders"
+            class="relative flex items-center gap-1 px-2 py-2 min-[380px]:gap-1.5 min-[380px]:px-3 sm:py-2.5 rounded-full bg-sand hover:bg-charcoal/10 text-charcoal border border-charcoal/10 transition-colors"
+          >
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold tracking-wide">My Orders</span>
+            <span
+              id="orders-badge"
+              data-orders-badge
+              class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-charcoal text-ivory"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Cart Trigger Button -->
+          <button
+            id="open-cart-btn"
+            aria-label="Open Shopping Bag"
+            class="relative flex items-center gap-1.5 px-2.5 py-2 min-[380px]:px-3.5 sm:py-2.5 rounded-full bg-terracotta text-white hover:bg-terracottaDark transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Bag</span>
+            <span
+              id="cart-badge"
+              data-cart-badge
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-terracotta text-white border border-charcoal/20"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-2 border-t border-charcoal/10 space-y-3">
+        <div class="relative md:hidden mb-3">
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="Search products..."
+            class="w-full pl-9 pr-4 py-2.5 text-sm bg-sand border border-charcoal/10 rounded-xl focus:outline-none focus:border-terracotta"
+          />
+          <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs min-[380px]:text-sm font-medium">
+          <a href="#new-arrivals" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">New Arrivals</a>
+          <a href="#featured" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">Featured</a>
+          <a href="pages/all-products.html" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">All Products</a>
+          <a href="pages/orders.html" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">My Orders</a>
+          <a href="pages/track-order.html" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">Track Order</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO LANDING PAGE SLIDER -->
+    <section id="home" data-section="hero" class="relative w-full h-[85svh] min-h-[500px] max-h-[840px] sm:h-[78vh] sm:min-h-[540px] overflow-hidden bg-charcoal">
+      <!-- Slides Container -->
+      <div id="hero-slides" class="relative w-full h-full"></div>
+
+      <!-- Slider Prev / Next Arrows -->
+      <button
+        id="prev-slide-btn"
+        aria-label="Previous Slide"
+        class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-terracotta text-white backdrop-blur-md border border-white/20 hidden sm:flex items-center justify-center transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        id="next-slide-btn"
+        aria-label="Next Slide"
+        class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-terracotta text-white backdrop-blur-md border border-white/20 hidden sm:flex items-center justify-center transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Slider Dot Indicators -->
+      <div id="hero-dots" class="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-charcoal/40 backdrop-blur-md px-4 py-2.5 sm:py-2 rounded-full border border-white/15"></div>
+    </section>
+
+    <!-- Brand Philosophy Strip -->
+    <section data-section="philosophy" class="border-b border-charcoal/10 bg-sand/60">
+      <div id="philosophy-items" class="philosophy-strip"></div>
+    </section>
+
+    <!-- 2. SHOP BY CATEGORY SECTION -->
+    <section id="categories" data-section="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-10 gap-3 sm:gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">Curated Departments</span>
+          <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-charcoal mt-1">Shop by Department</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-muted max-w-md">
+          Select a department below to immediately filter the KINU collection.
+        </p>
+      </div>
+
+        <div id="category-cards" class="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- 3. FEATURED PRODUCTS SECTION -->
+    <section id="featured" data-section="featured" class="bg-sand/70 border-y border-charcoal/10 py-12 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">Editor's Selection</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">Featured Collection</h2>
+          </div>
+          <a href="#all-products" class="inline-flex items-center gap-2 text-sm font-semibold text-charcoal hover:text-terracotta transition-colors">
+            Browse Complete Archive
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div id="featured-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NEW ARRIVALS SECTION -->
+    <section id="new-arrivals" data-section="newArrivals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">Just Landed</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">New Arrivals</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Fresh seasonal drops straight from the KINU studio—click any piece to explore custom fit &amp; bundle pricing.
+        </p>
+      </div>
+
+      <div id="new-arrivals-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Editorial Split Banner -->
+    <section data-section="editorial" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="rounded-3xl overflow-hidden bg-charcoal text-ivory grid grid-cols-1 lg:grid-cols-12 shadow-xl">
+        <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-center space-y-5">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">The Atelier Ethos</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">
+            Designed for Longevity, Delivered to Your Doorstep.
+          </h2>
+          <p class="text-sm sm:text-base text-ivory/80 leading-relaxed font-light">
+            Every garment carrying the <strong class="text-white font-medium">KINU</strong> label undergoes rigorous fabric testing and bespoke pattern grading—with transparent PKR pricing and nationwide Cash on Delivery.
+          </p>
+          <div class="pt-2">
+            <a href="#all-products" class="inline-flex items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold transition">
+              Shop The Full Collection
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 h-72 sm:h-96 lg:h-auto relative">
+          <img
+            src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x800/1E1E1E/FAF9F6?text=Atelier+Showroom';"
+            alt="KINU Showroom"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ALL PRODUCTS CATALOG -->
+    <section id="all-products" data-section="catalog" class="bg-sand/50 border-t border-charcoal/10 py-12 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">Complete Catalog</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">All Collections</h2>
+          </div>
+          <p id="catalog-count-label" class="text-sm text-muted font-medium">
+            Showing all pieces
+          </p>
+        </div>
+
+        <!-- Filter Tabs, Live Search, and Sort Controls -->
+        <div class="bg-ivory p-4 rounded-2xl border border-charcoal/10 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Category Filter Pills -->
+          <div id="category-tabs" class="flex flex-wrap items-center gap-2"></div>
+
+          <!-- Catalog Search & Sort Dropdown -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative">
+              <input
+                id="catalog-search-input"
+                type="text"
+                placeholder="Filter by keyword..."
+                class="w-full sm:w-56 pl-9 pr-3 py-2 text-sm bg-sand/70 border border-charcoal/10 rounded-xl focus:outline-none focus:border-terracotta focus:bg-white transition"
+              />
+              <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </div>
+
+            <select
+              id="sort-select"
+              aria-label="Sort products"
+              class="px-4 py-2 text-sm font-medium bg-sand/70 border border-charcoal/10 rounded-xl text-charcoal focus:outline-none focus:border-terracotta cursor-pointer"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High (PKR)</option>
+              <option value="price-desc">Price: High to Low (PKR)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="all-products-grid" data-catalog-limit="10" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="flex justify-center pt-8">
+          <a id="catalog-view-all-btn" href="pages/all-products.html" class="hidden px-6 py-3 rounded-full bg-charcoal hover:bg-terracotta text-ivory text-xs font-semibold uppercase tracking-wider transition">
+            View All Products &rarr;
+          </a>
+        </div>
+
+        <!-- Empty State (Hidden unless no matches) -->
+        <div id="empty-catalog-state" class="hidden text-center py-16 bg-ivory rounded-2xl border border-charcoal/10">
+          <p class="font-serif text-2xl font-semibold text-charcoal">No matching pieces found</p>
+          <p class="text-sm text-muted mt-1">Try adjusting your category filter or search query.</p>
+          <button onclick="resetCatalogFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-terracotta transition">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews-home" class="reviews-section bg-charcoal text-ivory border-y border-white/10 py-14 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-7 lg:gap-10 items-end mb-8 sm:mb-12">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-px bg-terracotta"></span>
+              <p class="text-[10px] font-semibold tracking-[0.24em] uppercase text-terracotta">Loved by customers</p>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory mt-3 leading-[1.05]">Best Reviews</h2>
+            <p class="text-sm text-ivory/60 leading-relaxed max-w-md mt-4">Real feedback from delivered COD orders across Pakistan.</p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row sm:items-end lg:justify-end gap-4">
+            <div class="review-summary">
+              <strong id="home-reviews-average">5.0</strong>
+              <div>
+                <div id="home-reviews-stars" class="review-stars" aria-hidden="true">★★★★★</div>
+                <p id="home-reviews-count" class="text-[10px] text-ivory/60 mt-1">Verified COD feedback</p>
+              </div>
+            </div>
+            <a href="pages/orders.html" class="text-xs font-semibold uppercase tracking-wider text-ivory hover:text-terracotta transition inline-flex items-center gap-2">My orders & reviews <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+          </div>
+        </div>
+        <div id="home-reviews-grid" class="reviews-marquee"></div>
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-white/10 pt-5">
+          <p class="text-[11px] sm:text-xs text-ivory/60 inline-flex items-center gap-2"><i class="fa-solid fa-shield-halved text-terracotta"></i>Only customers with a completed COD order can publish a review.</p>
+          <p class="text-[11px] sm:text-xs text-ivory/40">Verified feedback &middot; Delivered orders only</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kinu-edit" class="kinu-edit-section">
+      <div class="kinu-edit-shell">
+        <div class="kinu-edit-head">
+          <div class="kinu-edit-heading">
+            <span class="kinu-edit-eyebrow"><span></span>The KINU Edit</span>
+            <h2 class="kinu-edit-title">Wear the<br><em>house codes.</em></h2>
+          </div>
+          <div class="kinu-edit-intro">
+            <p>Sharp tailoring, heavyweight layers, and evening pieces built to move from day to night.</p>
+            <a href="#all-products" class="kinu-edit-cta">Shop the edit <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="kinu-edit-collage">
+          <a href="#all-products" class="kinu-edit-card kinu-edit-card-main">
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/1200x1400/141414/FAF9F6?text=KINU+Tailoring';"
+              alt="KINU structured tailoring editorial"
+              loading="eager"
+            />
+            <span class="kinu-edit-index">01 / Tailoring</span>
+            <span class="kinu-edit-card-copy">
+              <span>Structured layers</span>
+              <strong>Sharp shoulders.<br>Clean lines.</strong>
+            </span>
+            <span class="kinu-edit-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="#all-products" class="kinu-edit-card kinu-edit-card-top">
+            <img
+              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x1100/2D66A6/FAF9F6?text=KINU+Street';"
+              alt="KINU street essentials editorial"
+              loading="lazy"
+            />
+            <span class="kinu-edit-index">02 / Street</span>
+            <span class="kinu-edit-card-copy">
+              <span>Heavyweight essentials</span>
+              <strong>Built for the city.</strong>
+            </span>
+            <span class="kinu-edit-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <div class="kinu-edit-quote">
+            <span class="kinu-edit-quote-mark">&ldquo;</span>
+            <p>Quiet confidence, cut for every day.</p>
+            <span class="kinu-edit-quote-meta">KINU studio note</span>
+          </div>
+
+          <a href="#all-products" class="kinu-edit-card kinu-edit-card-bottom">
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x900/141414/FAF9F6?text=KINU+Evening';"
+              alt="KINU evening layers editorial"
+              loading="lazy"
+            />
+            <span class="kinu-edit-index">03 / Evening</span>
+            <span class="kinu-edit-card-copy">
+              <span>Evening layers</span>
+              <strong>After dark.</strong>
+            </span>
+            <span class="kinu-edit-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+
+        <div class="kinu-edit-ticker" aria-hidden="true">
+          <div class="kinu-edit-ticker-track">
+            <span>Structured tailoring</span><span class="kinu-edit-sep"></span>
+            <span>Street essentials</span><span class="kinu-edit-sep"></span>
+            <span>Evening layers</span><span class="kinu-edit-sep"></span>
+            <span>Nationwide COD</span><span class="kinu-edit-sep"></span>
+            <span>Open-parcel check</span><span class="kinu-edit-sep"></span>
+            <span>Structured tailoring</span><span class="kinu-edit-sep"></span>
+            <span>Street essentials</span><span class="kinu-edit-sep"></span>
+            <span>Evening layers</span><span class="kinu-edit-sep"></span>
+            <span>Nationwide COD</span><span class="kinu-edit-sep"></span>
+            <span>Open-parcel check</span><span class="kinu-edit-sep"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="openparcel-home" class="openparcel-section" data-openparcel data-frame-root="assets/HHC_KINUPK_parcel_landscape-ezgif-split/" data-frame-pattern="ezgif-frame-%03d.jpg" data-frame-start="1" data-frame-count="237" aria-labelledby="openparcel-title">
+      <div class="openparcel-sticky">
+        <div class="openparcel-shell">
+          <div class="openparcel-copy">
+            <span class="openparcel-eyebrow"><i class="fa-solid fa-box-open"></i>Open-parcel check</span>
+            <h2 id="openparcel-title" class="openparcel-title">See the parcel before you pay.</h2>
+            <p class="openparcel-lead">One scroll follows the handoff. KINU packs and checks your order in orange. HHC moves it to your door in blue.</p>
+
+            <ol class="openparcel-steps" aria-label="Parcel handoff steps">
+              <li class="openparcel-step is-active" data-start="0" data-accent="kinu" data-chapter="KINU PK">
+                <span class="openparcel-step-no">01</span>
+                <div>
+                  <strong>KINU pack &amp; check</strong>
+                  <p>Fabric, size, and COD details are verified before the parcel is sealed.</p>
+                </div>
+              </li>
+              <li class="openparcel-step" data-start="0.27" data-accent="kinu" data-chapter="KINU PK">
+                <span class="openparcel-step-no">02</span>
+                <div>
+                  <strong>Sealed in KINU flyer</strong>
+                  <p>The order slip and address label are checked, then the flyer is closed.</p>
+                </div>
+              </li>
+              <li class="openparcel-step" data-start="0.55" data-accent="hhc" data-chapter="HHC">
+                <span class="openparcel-step-no">03</span>
+                <div>
+                  <strong>HHC courier handoff</strong>
+                  <p>The parcel is scanned into HHC control for nationwide dispatch.</p>
+                </div>
+              </li>
+              <li class="openparcel-step" data-start="0.8" data-accent="hhc" data-chapter="HHC">
+                <span class="openparcel-step-no">04</span>
+                <div>
+                  <strong>Open. Check. Then pay.</strong>
+                  <p>Inspect the parcel at your door before you pay. Open-parcel check is allowed.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="openparcel-meter" aria-hidden="true"><span></span></div>
+            <div class="openparcel-chapter">
+              <span class="openparcel-chapter-dot"></span>
+              <span data-chapter-label>KINU PK</span>
+              <small data-frame-number>01 / --</small>
+            </div>
+          </div>
+
+          <div class="openparcel-visual">
+            <div class="openparcel-stage">
+              <canvas class="openparcel-canvas" role="img" aria-label="Open parcel handoff animation frame"></canvas>
+              <div class="openparcel-fallback" aria-hidden="true">
+                <span class="openparcel-fallback-mark"><i class="fa-solid fa-box-open"></i></span>
+                <span class="openparcel-fallback-title">Loading parcel frames</span>
+                <span class="openparcel-fallback-text">HHC_KINUPK_parcel_landscape-ezgif-split</span>
+              </div>
+              <div class="openparcel-frame-badge">
+                <span data-chapter-label>KINU PK</span>
+                <span data-frame-number>01 / --</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="site-footer" data-section="footer" class="bg-charcoal text-ivory pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div>
+            <span class="font-serif text-3xl font-bold tracking-[0.14em] text-ivory block">KINU</span>
+            <span class="text-xs font-semibold tracking-[0.32em] uppercase text-terracotta block mt-1">MUHAMMAD SUBHAN</span>
+          </div>
+          <p class="text-sm text-ivory/70 leading-relaxed max-w-sm font-light">
+            Contemporary Pakistani &amp; international fashion house dedicated to architectural tailoring, heavyweight street essentials, and nationwide Cash on Delivery.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#home" aria-label="X / Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collections Links -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-ivory">Collections</h4>
+          <ul class="space-y-2.5 text-sm text-ivory/70">
+            <li><a href="pages/all-products.html" class="hover:text-terracotta transition">All Products</a></li>
+            <li><a href="pages/track-order.html" class="hover:text-terracotta transition">Track COD Order</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-ivory">Private Client List</h4>
+          <p class="text-sm text-ivory/70 font-light">
+            Receive early access to seasonal runway drops and private PKR archive sales.
+          </p>
+          <form id="newsletter-form" class="flex gap-2 pt-1">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email"
+              class="w-full px-4 py-2.5 text-sm rounded-full bg-white/10 border border-white/15 text-ivory placeholder:text-ivory/45 focus:outline-none focus:border-terracotta"
+            />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold uppercase tracking-wider shrink-0 transition">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/50 gap-4">
+        <p>&copy; 2026 KINU. All rights reserved. Prices in PKR (Rs.).</p>
+        <div class="flex items-center gap-6">
+          <button id="footer-orders-btn" class="hover:text-ivory transition">My Orders</button>
+          <a href="pages/track-order.html" class="hover:text-ivory transition">Track COD Order</a>
+          <a href="pages/privacy-policy.html" class="hover:text-ivory transition">Privacy &amp; Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs transition-opacity"></div>
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Bag Drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl border-l border-charcoal/10 transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-charcoal/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal">Your Shopping Bag</h3>
+        <p id="drawer-item-summary" class="text-xs text-muted">0 items selected</p>
+      </div>
+      <button id="close-cart-btn" aria-label="Close Cart" class="p-2 rounded-full hover:bg-sand text-charcoal transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free COD Shipping Progress Bar -->
+    <div class="px-6 py-3 bg-sand/90 border-b border-charcoal/10 space-y-1.5">
+      <p id="free-shipping-msg" class="text-xs font-medium text-charcoal">
+        Add <span class="font-bold text-terracotta">Rs. 5,000</span> more for <span class="font-semibold">FREE Nationwide COD Delivery</span>
+      </p>
+      <div class="w-full h-1.5 rounded-full bg-charcoal/10 overflow-hidden">
+        <div id="free-shipping-bar" class="h-full bg-terracotta transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer / Subtotal -->
+    <div class="p-6 border-t border-charcoal/10 bg-sand/60 space-y-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span class="text-muted">COD Shipping Fee</span>
+        <span id="drawer-shipping-fee" class="font-medium text-charcoal">Rs. 250</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-semibold text-charcoal">
+        <span>Estimated Total (PKR)</span>
+        <span id="cart-subtotal">Rs. 0</span>
+      </div>
+      <button
+        id="proceed-cod-checkout-btn"
+        class="w-full py-3.5 rounded-full bg-charcoal hover:bg-terracotta text-ivory text-sm font-semibold tracking-wide transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Proceed to COD Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium flex items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Added to shopping bag</span>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script src="js/slider.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

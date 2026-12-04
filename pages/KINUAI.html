@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-v2-32x32.png" />
+  <link rel="icon" href="../assets/favicons/favicon-v2.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-v2-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-v2-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicons/favicon-v2-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/favicon-v2-apple-touch-icon.png" />
+  <title>KINU AI | KINU</title>
+  <meta name="description" content="Ask KINU AI about products, sizing, orders, and delivery at KINU." />
+  <meta name="robots" content="index,follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8', sand: '#FFFFFF', charcoal: '#141414', muted: '#5C5A55',
+            terracotta: '#FF7A1A', terracottaDark: '#C85A32',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-terracotta selection:text-white" data-page="lefi-ai">
+
+  <main class="kinu-ai-full w-full h-[100dvh] overflow-hidden">
+    <section class="kinu-ai-shell w-full h-full flex flex-col bg-ivory">
+
+      <header class="kinu-ai-top relative z-10 flex items-center justify-between gap-3 px-3 sm:px-5 py-3 border-b border-charcoal/10 bg-white/90 backdrop-blur-xl shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="kinu-ai-logo shrink-0">
+            <img src="../assets/images/orange-svgrepo-com.svg" alt="KINU AI agent logo" />
+            <span class="kinu-ai-status-dot" aria-hidden="true"></span>
+          </span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <p class="text-sm font-semibold leading-none tracking-wide">KINU AI</p>
+              <span class="kinu-ai-live"><span aria-hidden="true"></span>Online</span>
+            </div>
+            <p class="text-[10px] text-muted mt-1 truncate">Private concierge for orders, COD, products &amp; support</p>
+          </div>
+        </div>
+        <nav class="kinu-ai-nav flex items-center gap-1.5 overflow-x-auto" aria-label="Short links">
+          <a href="../index.html" class="kinu-ai-link shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:text-terracotta transition">Store</a>
+          <a href="orders.html" class="kinu-ai-link shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:text-terracotta transition">Orders</a>
+          <a href="track-order.html" class="kinu-ai-link shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:text-terracotta transition">Track</a>
+          <a href="privacy-policy.html" class="kinu-ai-link shrink-0 px-3 py-1.5 rounded-full bg-ivory border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:text-terracotta transition">Privacy</a>
+        </nav>
+      </header>
+
+      <div id="ai-chat-log" class="ai-chat-log kinu-ai-log relative flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-5 space-y-5" role="log" aria-live="polite" aria-label="KINU AI chat">
+        <div class="kinu-ai-daybreak"><span>Today</span></div>
+        <div class="ai-message ai-message-bot flex items-start gap-3">
+          <span class="kinu-ai-bot-avatar shrink-0"><img src="../assets/images/orange-svgrepo-com.svg" alt="" /></span>
+          <div class="kinu-ai-message-stack min-w-0 max-w-[92%] flex flex-col items-start">
+            <span class="kinu-ai-message-meta">KINU AI <span>Concierge</span></span>
+            <div class="ai-bubble ai-bubble-bot rounded-2xl px-4 py-3 text-sm leading-relaxed">
+              <p>Assalam-o-Alaikum! I am <strong>KINU AI</strong>. Ask about orders, COD, delivery, products, complaints, or CEO support.</p>
+              <div class="kinu-ai-capabilities mt-3">
+                <span>Orders</span><span>COD</span><span>Sizes</span><span>Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-suggestions kinu-ai-suggestions px-3 sm:px-5 pb-3 shrink-0">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <p class="kinu-ai-section-label">Quick help</p>
+          <p class="kinu-ai-section-note">Tap a prompt to start</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-ai-suggestion="track my order" class="ai-chip px-3 py-2 rounded-full bg-white border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:bg-white transition"><i class="fa-solid fa-truck mr-1.5 text-terracotta"></i> Order</button>
+          <button type="button" data-ai-suggestion="delivery charges" class="ai-chip px-3 py-2 rounded-full bg-white border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:bg-white transition"><i class="fa-solid fa-truck-fast mr-1.5 text-terracotta"></i> Delivery</button>
+          <button type="button" data-ai-suggestion="COD payment" class="ai-chip px-3 py-2 rounded-full bg-white border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:bg-white transition"><i class="fa-solid fa-hand-holding-dollar mr-1.5 text-terracotta"></i> COD</button>
+          <button type="button" data-ai-suggestion="product sizes" class="ai-chip px-3 py-2 rounded-full bg-white border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:bg-white transition"><i class="fa-solid fa-shirt mr-1.5 text-terracotta"></i> Sizes</button>
+          <button type="button" data-ai-suggestion="register complaint" class="ai-chip px-3 py-2 rounded-full bg-white border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:bg-white transition"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-terracotta"></i> Complaint</button>
+          <button type="button" data-ai-suggestion="contact CEO" class="ai-chip px-3 py-2 rounded-full bg-white border border-charcoal/10 text-[11px] font-semibold hover:border-terracotta hover:bg-white transition"><i class="fa-solid fa-headset mr-1.5 text-terracotta"></i> CEO</button>
+        </div>
+      </div>
+
+      <form id="ai-chat-form" class="ai-composer kinu-ai-composer relative z-10 flex flex-col gap-2 px-3 sm:px-5 py-3 border-t border-charcoal/10 bg-white/90 backdrop-blur-xl shrink-0">
+        <div class="kinu-ai-toolbar flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" id="ai-voice-toggle" class="ai-voice-toggle" aria-pressed="true">
+              <i class="fa-solid fa-volume-high"></i><span>Voice On</span>
+            </button>
+            <select id="ai-voice-select" class="ai-voice-select" aria-label="Voice selection">
+              <option value="auto">Auto Female Hindi</option>
+            </select>
+          </div>
+          <span class="kinu-ai-disclaimer">KINU AI can make mistakes · Team can confirm</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <i class="fa-regular fa-message absolute left-4 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
+            <input id="ai-chat-input" type="text" autocomplete="off" placeholder="Ask KINU AI..." class="w-full pl-11 pr-4 py-3 rounded-full border border-charcoal/15 bg-ivory text-sm outline-none focus:border-terracotta transition" />
+          </div>
+          <button type="submit" id="ai-send-btn" class="w-12 h-12 rounded-full bg-terracotta text-white grid place-items-center hover:bg-terracottaDark transition shrink-0" aria-label="Send message">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <div id="toast-notification" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/lefi-ai.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-v2-32x32.png" />
+  <link rel="icon" href="../assets/favicons/favicon-v2.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-v2-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-v2-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicons/favicon-v2-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/favicon-v2-apple-touch-icon.png" />
+  <title>All Products | KINU</title>
+  <meta name="description" content="Browse all ready-to-wear outfits and unstitched fabrics at KINU." />
+  <meta name="robots" content="index,follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8',
+            sand: '#FFFFFF',
+            charcoal: '#141414',
+            muted: '#5C5A55',
+            terracotta: '#FF7A1A',
+            terracottaDark: '#C85A32',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-terracotta selection:text-white">
+
+  <div data-section="banner" data-top-banner class="bg-charcoal text-ivory text-[10px] sm:text-xs tracking-wider sm:tracking-widest uppercase py-2 px-3 sm:py-2.5 sm:px-4 text-center font-medium">
+    Complimentary Nationwide COD Delivery on Orders Over Rs. 5,000 &bull; Open-Parcel Inspection Available
+  </div>
+
+  <header class="sticky top-0 z-40 glass-nav border-b border-charcoal/10 transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-1.5 sm:gap-4">
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 sm:p-2.5 shrink-0 rounded-xl text-charcoal hover:bg-charcoal/5 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+
+        <a href="../index.html" class="flex flex-col items-start group shrink-0">
+          <span data-brand-main class="font-serif text-[16px] min-[380px]:text-xl sm:text-[25px] font-bold tracking-[0.06em] min-[380px]:tracking-[0.14em] leading-none text-ivory group-hover:text-terracotta transition-colors">
+            KINU
+          </span>
+          <span data-brand-sub class="text-[8px] min-[380px]:text-[9px] sm:text-[10px] font-semibold tracking-[0.08em] text-terracotta mt-1">
+            Kharidari Is Now Unlimited.
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-charcoal/85">
+          <a href="../index.html#new-arrivals" class="hover:text-terracotta transition-colors py-1">New Arrivals</a>
+          <a href="../index.html#featured" class="hover:text-terracotta transition-colors py-1">Featured</a>
+          <a href="all-products.html" class="hover:text-terracotta transition-colors py-1">All Products</a>
+          <a href="orders.html" class="hover:text-terracotta transition-colors py-1">My Orders</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div class="relative hidden md:block">
+            <input
+              id="nav-search-input"
+              type="text"
+              placeholder="Search pieces..."
+              class="w-40 lg:w-52 pl-9 pr-3 py-2 text-sm bg-sand/80 border border-charcoal/10 rounded-full placeholder:text-muted/70 focus:outline-none focus:border-terracotta focus:bg-white transition-all"
+            />
+            <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </div>
+
+          <button
+            id="open-orders-btn"
+            aria-label="Track My Orders"
+            class="relative flex items-center gap-1 px-2 py-2 min-[380px]:gap-1.5 min-[380px]:px-3 sm:py-2.5 rounded-full bg-sand hover:bg-charcoal/10 text-charcoal border border-charcoal/10 transition-colors"
+          >
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold tracking-wide">My Orders</span>
+            <span id="orders-badge" data-orders-badge class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-charcoal text-ivory">0</span>
+          </button>
+
+          <button
+            id="open-cart-btn"
+            aria-label="Open Shopping Bag"
+            class="relative flex items-center gap-1.5 px-2.5 py-2 min-[380px]:px-3.5 sm:py-2.5 rounded-full bg-terracotta text-white hover:bg-terracottaDark transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Bag</span>
+            <span id="cart-badge" data-cart-badge class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-terracotta text-white border border-charcoal/20">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-2 border-t border-charcoal/10 space-y-3">
+        <div class="relative md:hidden mb-3">
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="Search products..."
+            class="w-full pl-9 pr-4 py-2.5 text-sm bg-sand border border-charcoal/10 rounded-xl focus:outline-none focus:border-terracotta"
+          />
+          <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs min-[380px]:text-sm font-medium">
+          <a href="../index.html#new-arrivals" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">New Arrivals</a>
+          <a href="../index.html#featured" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">Featured</a>
+          <a href="all-products.html" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">All Products</a>
+          <a href="orders.html" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">My Orders</a>
+          <a href="track-order.html" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-sand">Track Order</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="all-products" data-section="catalog" class="bg-sand/50 border-t border-charcoal/10 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">Complete Catalog</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">Every Piece</h1>
+            <p class="text-sm text-muted mt-2">The full KINU archive, ready for COD across Pakistan.</p>
+          </div>
+          <p id="catalog-count-label" class="text-sm text-muted font-medium">Showing all pieces</p>
+        </div>
+
+        <div class="bg-ivory p-4 rounded-2xl border border-charcoal/10 shadow-sm mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="category-tabs" class="flex flex-wrap items-center gap-2"></div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative">
+              <input
+                id="catalog-search-input"
+                type="text"
+                placeholder="Filter by keyword..."
+                class="w-full sm:w-56 pl-9 pr-3 py-2 text-sm bg-sand/70 border border-charcoal/10 rounded-xl focus:outline-none focus:border-terracotta focus:bg-white transition"
+              />
+              <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </div>
+
+            <select
+              id="sort-select"
+              aria-label="Sort products"
+              class="px-4 py-2 text-sm font-medium bg-sand/70 border border-charcoal/10 rounded-xl text-charcoal focus:outline-none focus:border-terracotta cursor-pointer"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High (PKR)</option>
+              <option value="price-desc">Price: High to Low (PKR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="all-products-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+        <div id="empty-catalog-state" class="hidden text-center py-16 bg-ivory rounded-2xl border border-charcoal/10">
+          <p class="font-serif text-2xl font-semibold text-charcoal">No matching pieces found</p>
+          <p class="text-sm text-muted mt-1">Try adjusting your category filter or search query.</p>
+          <button onclick="resetCatalogFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-terracotta transition">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" data-section="footer" class="bg-charcoal text-ivory pt-16 pb-10 border-t border-white/10"></footer>
+
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs transition-opacity"></div>
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Bag Drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl border-l border-charcoal/10 transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <div class="px-6 py-5 border-b border-charcoal/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal">Your Shopping Bag</h3>
+        <p id="drawer-item-summary" class="text-xs text-muted">0 items selected</p>
+      </div>
+      <button id="close-cart-btn" aria-label="Close Cart" class="p-2 rounded-full hover:bg-sand text-charcoal transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-6 py-3 bg-sand/90 border-b border-charcoal/10 space-y-1.5">
+      <p id="free-shipping-msg" class="text-xs font-medium text-charcoal">
+        Add <span class="font-bold text-terracotta">Rs. 5,000</span> more for <span class="font-semibold">FREE Nationwide COD Delivery</span>
+      </p>
+      <div class="w-full h-1.5 rounded-full bg-charcoal/10 overflow-hidden">
+        <div id="free-shipping-bar" class="h-full bg-terracotta transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 border-t border-charcoal/10 bg-sand/60 space-y-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span class="text-muted">COD Shipping Fee</span>
+        <span id="drawer-shipping-fee" class="font-medium text-charcoal">Rs. 250</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-semibold text-charcoal">
+        <span>Estimated Total (PKR)</span>
+        <span id="cart-subtotal">Rs. 0</span>
+      </div>
+      <button
+        id="proceed-cod-checkout-btn"
+        class="w-full py-3.5 rounded-full bg-charcoal hover:bg-terracotta text-ivory text-sm font-semibold tracking-wide transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Proceed to COD Checkout
+      </button>
+    </div>
+  </aside>
+
+  <div
+    id="toast-notification"
+    class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium flex items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Added to shopping bag</span>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/store.js"></script>
+</body>
+</html>

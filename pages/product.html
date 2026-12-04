@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-v2-32x32.png" />
+  <link rel="icon" href="../assets/favicons/favicon-v2.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-v2-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-v2-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicons/favicon-v2-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/favicon-v2-apple-touch-icon.png" />
+  <title>Product Details | KINU</title>
+  <meta name="description" content="View product details, sizes, price, and COD delivery at KINU." />
+  <meta name="robots" content="index,follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8', sand: '#FFFFFF', charcoal: '#141414', muted: '#5C5A55',
+            terracotta: '#FF7A1A', terracottaDark: '#C85A32',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-terracotta selection:text-white" data-page="product">
+
+  <header class="sticky top-0 z-40 glass-nav border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal text-xs sm:text-sm font-semibold transition shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Store</span>
+      </a>
+      <a href="../index.html" class="text-center hidden sm:block">
+        <span class="font-serif text-lg font-bold tracking-[0.14em] text-ivory block leading-none">KINU</span>
+        <span class="text-[8px] font-semibold tracking-[0.08em] text-terracotta block mt-0.5">Kharidari Is Now Unlimited.</span>
+      </a>
+      <a href="checkout.html" class="relative flex items-center gap-1.5 px-2.5 py-2 sm:px-4 sm:py-2 rounded-full bg-terracotta text-white hover:bg-terracottaDark transition shadow-sm shrink-0">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden md:inline text-xs font-semibold uppercase tracking-wider">Bag</span>
+        <span id="pdp-cart-badge" data-cart-badge class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-terracotta text-white">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12">
+    <nav class="flex items-center gap-2 text-xs text-muted mb-6 min-w-0">
+      <a href="../index.html" class="hover:text-terracotta transition shrink-0">Home</a>
+      <span>/</span>
+      <span id="pdp-breadcrumb-cat" class="font-medium text-charcoal">Category</span>
+      <span>/</span>
+      <span id="pdp-breadcrumb-name" class="text-muted truncate max-w-[140px] sm:max-w-md">Product</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="relative aspect-[3/4] rounded-3xl overflow-hidden bg-sand border border-charcoal/10 shadow-sm">
+          <span id="pdp-badge" class="hidden absolute top-4 left-4 z-10 px-3 py-1 sm:px-3.5 rounded-full bg-terracotta text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest"></span>
+          <img id="pdp-main-img" src="" alt="" class="w-full h-full object-cover transition-all duration-500" />
+        </div>
+        <div id="pdp-thumbnails" class="grid grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <div class="space-y-2 border-b border-charcoal/10 pb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="pdp-category-label" class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta"></span>
+            <span id="pdp-sku-label" class="text-xs font-mono text-muted bg-sand px-2.5 py-1 rounded-md">SKU: LB-001</span>
+          </div>
+          <h1 id="pdp-title" class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal leading-tight"></h1>
+          <div class="flex flex-wrap items-baseline gap-3 pt-2">
+            <span id="pdp-dynamic-price" class="text-2xl sm:text-3xl font-bold text-charcoal">Rs. 0</span>
+            <span id="pdp-compare-price" class="text-base text-muted line-through">Rs. 0</span>
+            <span class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              In Stock &bull; Ready for COD Dispatch
+            </span>
+          </div>
+        </div>
+
+        <p id="pdp-short-desc" class="text-sm sm:text-base text-muted leading-relaxed"></p>
+
+        <div id="pdp-copy-url-block" class="p-3 rounded-2xl border border-charcoal/10 bg-sand/50">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-charcoal text-ivory grid place-items-center shrink-0">
+              <i class="fa-solid fa-link"></i>
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-charcoal">Share This Product</p>
+              <input id="pdp-copy-url" type="text" readonly aria-label="Product URL"
+                class="w-full bg-transparent text-[11px] text-muted outline-none truncate" value="" />
+            </div>
+          </div>
+          <div class="flex gap-2 mt-3 sm:mt-0 sm:pl-12">
+            <button type="button" id="pdp-copy-url-btn" class="flex-1 px-3 py-2 rounded-full bg-ivory border border-charcoal/15 hover:border-terracotta hover:text-terracotta text-[11px] font-semibold transition">
+              <i class="fa-regular fa-copy mr-1"></i>Copy
+            </button>
+            <button type="button" id="pdp-whatsapp-btn" class="flex-1 px-3 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold transition">
+              <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div id="pdp-variant-groups" class="space-y-4"></div>
+
+        <div class="pt-3 space-y-3 border-t border-charcoal/10">
+          <label class="flex items-start gap-2.5 p-3 rounded-2xl border border-charcoal/10 bg-sand/40 cursor-pointer hover:border-terracotta transition">
+            <input type="checkbox" id="pdp-policy-check" class="mt-0.5 w-4 h-4 accent-terracotta shrink-0" />
+            <span class="text-xs text-muted leading-relaxed">
+              I have read and agree to the
+              <a href="privacy-policy.html" target="_blank" rel="noopener" class="font-semibold text-charcoal underline hover:text-terracotta">Privacy &amp; Policy</a>. <span class="text-[10px] uppercase tracking-wider text-muted">(optional)</span>
+            </span>
+          </label>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="inline-flex items-center justify-between sm:justify-center rounded-full bg-sand border border-charcoal/15 px-2 py-1.5">
+              <button type="button" id="pdp-qty-minus" class="w-9 h-9 rounded-full hover:bg-ivory flex items-center justify-center text-base font-bold text-charcoal transition">-</button>
+              <span id="pdp-qty-val" class="px-5 text-sm font-bold text-charcoal">1</span>
+              <button type="button" id="pdp-qty-plus" class="w-9 h-9 rounded-full hover:bg-ivory flex items-center justify-center text-base font-bold text-charcoal transition">+</button>
+            </div>
+            <button type="button" id="pdp-add-to-bag-btn" class="flex-1 py-4 px-6 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory text-sm font-semibold tracking-wide transition shadow-md">
+              Add to Cart — Rs. 0
+            </button>
+          </div>
+          <button type="button" id="pdp-buy-cod-btn" class="w-full py-4 px-6 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold tracking-wide transition shadow-lg flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span>Buy Now with Cash on Delivery (COD)</span>
+          </button>
+        </div>
+
+        <div class="pt-4">
+          <div class="flex border-b border-charcoal/15 gap-4 sm:gap-6 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap">
+            <button type="button" data-pdptab="craft" class="pdp-info-tab pb-3 shrink-0 border-b-2 border-terracotta text-charcoal">Fabric &amp; Craftsmanship</button>
+            <button type="button" data-pdptab="codpolicy" class="pdp-info-tab pb-3 shrink-0 border-b-2 border-transparent text-muted hover:text-charcoal">COD &amp; Exchange Policy</button>
+          </div>
+          <div class="pt-4 text-xs sm:text-sm text-muted leading-relaxed">
+            <div id="pdp-tab-craft" class="pdp-tab-panel space-y-2">
+              <p id="pdp-craft-text"></p>
+              <ul id="pdp-craft-points" class="list-disc pl-5 space-y-1 text-charcoal/80"></ul>
+            </div>
+            <div id="pdp-tab-codpolicy" class="pdp-tab-panel hidden is-hidden space-y-2">
+              <div id="pdp-cod-policy-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="pdp-reviews-section" class="mt-12 sm:mt-16 pt-10 sm:pt-14 border-t border-charcoal/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">Verified Buyer Impressions</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal mt-1">Reviews for This Piece</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">Only customers with a completed COD order can publish here.</p>
+          </div>
+          <div id="pdp-product-reviews" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div id="pdp-review-locked" class="bg-sand/70 p-5 sm:p-7 rounded-3xl border border-charcoal/10 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-ivory border border-charcoal/10 flex items-center justify-center text-terracotta shrink-0">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <h3 id="pdp-review-locked-title" class="font-serif text-xl font-semibold text-charcoal">Review Unlocks After Delivery</h3>
+            </div>
+            <p id="pdp-review-locked-text" class="text-xs sm:text-sm text-muted leading-relaxed">
+              Review unlocks when the store owner updates your COD order to delivered. Then return here to upload photos and publish your verified review.
+            </p>
+          </div>
+
+          <div id="pdp-review-form-wrap" class="hidden bg-sand/70 p-5 sm:p-7 rounded-3xl border border-charcoal/10 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-emerald-900/10 flex items-center justify-center text-emerald-800 shrink-0">
+                <i class="fa-solid fa-badge-check"></i>
+              </span>
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Write a Verified Review</h3>
+                <p class="text-[11px] text-muted">Share fit, fabric weight, and COD delivery experience.</p>
+              </div>
+            </div>
+
+            <form id="pdp-review-form" class="space-y-4">
+              <div>
+                <label for="pdp-reviewer-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Your Name</label>
+                <input id="pdp-reviewer-name" type="text" required placeholder="e.g., Bilal Ahmed (Lahore)"
+                  class="w-full px-4 py-3 text-sm bg-ivory border border-charcoal/15 rounded-xl focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Rating</span>
+                <div id="pdp-star-selector" class="flex items-center gap-1.5" role="radiogroup" aria-label="Select star rating">
+                  <button type="button" data-val="1" class="pdp-star-btn text-2xl text-charcoal/25 transition hover:scale-110" aria-label="1 Star"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-val="2" class="pdp-star-btn text-2xl text-charcoal/25 transition hover:scale-110" aria-label="2 Stars"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-val="3" class="pdp-star-btn text-2xl text-charcoal/25 transition hover:scale-110" aria-label="3 Stars"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-val="4" class="pdp-star-btn text-2xl text-charcoal/25 transition hover:scale-110" aria-label="4 Stars"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-val="5" class="pdp-star-btn text-2xl text-charcoal/25 transition hover:scale-110" aria-label="5 Stars"><i class="fa-solid fa-star"></i></button>
+                  <span id="pdp-selected-rating-label" class="ml-2 text-xs font-medium text-muted">5 out of 5</span>
+                </div>
+                <input type="hidden" id="pdp-review-rating-value" value="5" />
+              </div>
+
+              <div>
+                <label for="pdp-review-comment" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Your Review</label>
+                <textarea id="pdp-review-comment" rows="3" required placeholder="Tell us about the fit, fabric weight, and COD delivery experience..."
+                  class="w-full px-4 py-3 text-sm bg-ivory border border-charcoal/15 rounded-xl focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+
+              <div>
+                <label for="pdp-review-images" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                  Product Photos <span class="font-normal normal-case text-muted">(max 3)</span>
+                </label>
+                <input id="pdp-review-images" type="file" accept="image/*" multiple
+                  class="w-full text-xs text-muted file:mr-3 file:px-4 file:py-2.5 file:rounded-full file:border-0 file:bg-charcoal file:text-ivory file:text-xs file:font-semibold hover:file:bg-terracotta" />
+                <div id="pdp-review-image-preview" class="grid grid-cols-3 gap-2 mt-3"></div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-terracotta text-ivory text-sm font-semibold tracking-wide transition shadow-md inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-check"></i> Publish Verified Review
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pdp-share-modal" class="fixed inset-0 z-[100] hidden bg-black/70 p-4">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-ivory p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-terracotta">KINU</p>
+          <h2 class="font-serif text-xl font-semibold text-charcoal">WhatsApp Product Share</h2>
+        </div>
+        <button type="button" id="pdp-share-close-btn" class="w-9 h-9 rounded-full bg-sand hover:bg-charcoal hover:text-ivory grid place-items-center transition" aria-label="Close share preview">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <a id="pdp-share-preview-link" href="#" aria-label="Open product page" class="group block w-full max-h-[330px] overflow-hidden rounded-2xl border border-charcoal/10 bg-sand cursor-pointer transition-colors duration-300 hover:border-terracotta">
+        <img id="pdp-share-preview-img" src="" alt="Product share preview" class="w-full max-h-[330px] object-contain rounded-2xl transition-transform duration-300 ease-out group-hover:scale-[1.03]" />
+      </a>
+      <div class="grid grid-cols-1 gap-2 mt-4">
+        <button type="button" id="pdp-share-native-btn" class="hidden py-3 px-4 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+          <i class="fa-brands fa-whatsapp mr-1"></i>Share Image and Link
+        </button>
+        <button type="button" id="pdp-share-download-btn" class="py-3 px-4 rounded-full bg-charcoal hover:bg-terracotta text-white text-xs font-semibold transition">
+          <i class="fa-solid fa-download mr-1"></i>Download Image
+        </button>
+        <a id="pdp-share-whatsapp-link" href="https://wa.me/" target="_blank" rel="noopener" class="py-3 px-4 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold text-center transition">
+          <i class="fa-brands fa-whatsapp mr-1"></i>Open WhatsApp With Link
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Added to shopping bag</span>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/product.js"></script>
+</body>
+</html>

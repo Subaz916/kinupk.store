@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-v2-32x32.png" />
+  <link rel="icon" href="../assets/favicons/favicon-v2.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-v2-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-v2-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicons/favicon-v2-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/favicon-v2-apple-touch-icon.png" />
+  <title>Track COD Order — KINU</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8', sand: '#FFFFFF', charcoal: '#141414', muted: '#5C5A55',
+            terracotta: '#FF7A1A', terracottaDark: '#C85A32',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-terracotta selection:text-white" data-page="track-order">
+
+  <header class="sticky top-0 z-40 glass-nav border-b border-charcoal/10 track-header">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="../index.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal text-xs sm:text-sm font-semibold transition shrink-0">
+        <i class="fa-solid fa-arrow-left text-terracotta group-hover:text-ivory"></i>
+        <span>Store</span>
+      </a>
+      <a href="../index.html" class="text-center hidden sm:block">
+        <span class="font-serif text-lg font-bold tracking-[0.14em] text-ivory block leading-none">KINU</span>
+        <span class="text-[8px] font-semibold tracking-[0.08em] text-terracotta block mt-0.5">Kharidari Is Now Unlimited.</span>
+      </a>
+      <a href="orders.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-terracotta text-white hover:bg-terracottaDark text-[11px] sm:text-xs font-semibold transition shrink-0">
+        <i class="fa-regular fa-clipboard"></i>
+        <span>My Orders</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="track-stage relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-8">
+    <div class="track-orb track-orb-one" aria-hidden="true"></div>
+    <div class="track-orb track-orb-two" aria-hidden="true"></div>
+    <div class="track-grid" aria-hidden="true"></div>
+
+    <div class="relative track-hero">
+      <div class="flex items-center gap-2">
+        <span class="track-kicker-dot"></span>
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta">COD Dispatch Status</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1 flex flex-wrap items-center gap-3">
+        Track Your Order
+        <i class="fa-solid fa-truck-fast text-terracotta text-2xl sm:text-3xl track-truck"></i>
+      </h1>
+      <p class="text-xs sm:text-sm text-muted mt-1 max-w-xl">Enter an order reference or the mobile number used at checkout. Live status appears instantly.</p>
+    </div>
+
+    <form id="track-form" class="track-search-card relative bg-sand/60 p-5 sm:p-8 rounded-3xl border border-charcoal/10 flex flex-col sm:flex-row gap-3 items-stretch">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted text-sm pointer-events-none"></i>
+        <input id="track-query" type="text" required placeholder="e.g., KINU-2026-001 or 0300-1234567"
+          class="w-full h-full pl-11 pr-4 py-3 text-sm bg-ivory border border-charcoal/15 rounded-xl focus:outline-none focus:border-terracotta transition" />
+      </div>
+      <button id="track-submit-btn" type="submit" class="track-submit-btn px-6 py-3 rounded-full bg-charcoal hover:bg-terracotta text-ivory text-xs sm:text-sm font-semibold tracking-wide transition shrink-0 inline-flex items-center justify-center gap-2">
+        <i class="fa-solid fa-magnifying-glass track-btn-icon"></i>
+        <span>Track Order</span>
+      </button>
+    </form>
+
+    <div id="track-result" class="hidden relative" aria-live="polite"></div>
+  </main>
+
+  <div id="toast-notification" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Added to shopping bag</span>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/track-order.js"></script>
+</body>
+</html>

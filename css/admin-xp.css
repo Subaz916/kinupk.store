@@ -1,0 +1,655 @@
+/* =====================================================================
+   KINU ADMIN — WINDOWS XP LUNA THEME
+   Loaded after styles.css. Scoped to body[data-page="admin"].
+   Luna blue title bars, Tahoma UI, classic 3D controls, #316AC5 selection.
+   ===================================================================== */
+
+body[data-page="admin"] {
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  background:
+    radial-gradient(140% 55% at 50% 108%, #8DBB63 0%, #6DA84C 35%, rgba(109, 168, 76, 0) 62%),
+    radial-gradient(90% 45% at 18% 8%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #3C7CDE 0%, #5A95E8 40%, #7FB3EE 72%, #A9CDEF 100%);
+  background-attachment: fixed;
+  color: #000000;
+  font-size: 13px;
+}
+
+body[data-page="admin"] *,
+body[data-page="admin"] *::before,
+body[data-page="admin"] *::after {
+  box-sizing: border-box;
+}
+
+/* Classic XP scrollbars */
+body[data-page="admin"] ::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+body[data-page="admin"] ::-webkit-scrollbar-track {
+  background: #F1EFE2;
+  border-left: 1px solid #D4D0C8;
+}
+
+body[data-page="admin"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #FFFFFF 0%, #E3E0D8 22%, #C8C4BA 55%, #A9A497 100%);
+  border: 1px solid #A0A0A0;
+  border-radius: 1px;
+}
+
+body[data-page="admin"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #FFFFFF 0%, #EDE9DE 22%, #D3CEC2 55%, #B4AEA0 100%);
+}
+
+/* ---------------------------------------------------------------------
+   LOGIN — Windows XP Welcome screen
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] #admin-login {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 82%, rgba(0, 0, 0, 0.12) 100%),
+    linear-gradient(180deg, #1C3F95 0%, #2E5CB8 30%, #4B7CD3 50%, #2E5CB8 70%, #17357F 100%);
+}
+
+body[data-page="admin"] #admin-login > div {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F6FD 62%, #E1EAF8 100%);
+  border: 1px solid #8CA9C8;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 14px 40px rgba(3, 16, 46, 0.6);
+  backdrop-filter: none;
+}
+
+body[data-page="admin"] #admin-login > div > div > span {
+  background: linear-gradient(180deg, #6FA3E8 0%, #2F62B7 55%, #1C4387 100%);
+  border: 1px solid #123D7E;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+}
+
+body[data-page="admin"] #admin-login h1 {
+  font-family: "Trebuchet MS", Tahoma, sans-serif;
+  font-weight: 700;
+  color: #0A246A;
+}
+
+body[data-page="admin"] #admin-login a {
+  color: #0A246A;
+  text-decoration: underline;
+}
+
+body[data-page="admin"] #admin-login a:hover {
+  color: #C85A32;
+}
+
+/* ---------------------------------------------------------------------
+   TITLE BAR (header) — Luna blue caption
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] #admin-shell > header {
+  background:
+    linear-gradient(180deg,
+      #0A7BE0 0%,
+      #0855DD 6%,
+      #0350E8 22%,
+      #0046D6 48%,
+      #0039BD 72%,
+      #0040C9 88%,
+      #0A63E8 100%);
+  border-bottom: 1px solid #002D80;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 2px 5px rgba(0, 20, 60, 0.35);
+  color: #FFFFFF;
+}
+
+body[data-page="admin"] #admin-shell > header .font-serif {
+  font-family: "Trebuchet MS", Tahoma, sans-serif;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 1px rgba(0, 24, 80, 0.85);
+  letter-spacing: 0;
+}
+
+body[data-page="admin"] #admin-shell > header > div > div > span:first-child {
+  background: linear-gradient(180deg, #8FC2F2 0%, #3F7CD3 50%, #1C4C9C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: #FFFFFF;
+}
+
+body[data-page="admin"] .admin-header-sub {
+  color: #C9DBFF;
+  text-shadow: 1px 1px 1px rgba(0, 24, 80, 0.7);
+}
+
+/* Caption-style buttons */
+body[data-page="admin"] .admin-header-actions a,
+body[data-page="admin"] .admin-header-actions button {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F0F0 45%, #DCDCDC 55%, #C8C8C8 100%);
+  border: 1px solid #7F9DB9;
+  border-radius: 3px;
+  color: #000000;
+  font-family: Tahoma, sans-serif;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+
+body[data-page="admin"] .admin-header-actions a:hover,
+body[data-page="admin"] .admin-header-actions button:hover {
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFEAB0 45%, #F7D47A 55%, #EFC050 100%);
+  border-color: #E1A03C;
+  transform: none;
+  box-shadow: 0 0 4px rgba(240, 195, 109, 0.9), inset 0 1px 0 #FFFFFF;
+}
+
+body[data-page="admin"] #admin-logout-btn {
+  background: linear-gradient(180deg, #F9A39A 0%, #E8574A 48%, #C43A2B 100%);
+  border-color: #B03425;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 1px rgba(90, 10, 0, 0.6);
+}
+
+body[data-page="admin"] #admin-logout-btn:hover {
+  background: linear-gradient(180deg, #FDBCB4 0%, #F17064 48%, #D24A3A 100%);
+  border-color: #A02C1E;
+  box-shadow: 0 0 4px rgba(196, 58, 43, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------------------------------------------------------------
+   NAVIGATION PANE — XP Explorer task pane
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] #admin-tabs {
+  background: linear-gradient(180deg, #EAF2FE 0%, #D6E5FA 55%, #C2D8F5 100%);
+  border: 1px solid #95B4D9;
+  border-radius: 3px;
+  padding: 0.45rem;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(0, 24, 80, 0.2);
+  gap: 0.1rem;
+}
+
+body[data-page="admin"] #admin-tabs .admin-tab {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #0A246A;
+  font-family: Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 0.78rem;
+  padding: 0.5rem 0.65rem;
+  text-shadow: none;
+  transform: none;
+  box-shadow: none;
+}
+
+body[data-page="admin"] #admin-tabs .admin-tab i {
+  color: #2A62B8;
+}
+
+body[data-page="admin"] #admin-tabs .admin-tab:hover {
+  background: #D2E3F8;
+  border-color: #A7C2E3;
+  color: #0A246A;
+  transform: none;
+  box-shadow: none;
+  outline: 1px dotted #4A6EA8;
+  outline-offset: -3px;
+}
+
+body[data-page="admin"] #admin-tabs .admin-tab.bg-charcoal,
+body[data-page="admin"] #admin-tabs .admin-tab.bg-charcoal:hover {
+  background: #316AC5;
+  border: 1px solid #2A5FB0;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: none;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: none;
+}
+
+body[data-page="admin"] #admin-tabs .admin-tab.bg-charcoal i {
+  color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------------
+   CONTENT AREA — XP window client
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] main {
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  border-radius: 0;
+  padding: clamp(0.9rem, 2vw, 1.4rem);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 3px rgba(0, 24, 80, 0.22);
+}
+
+body[data-page="admin"] main h2,
+body[data-page="admin"] main h3 {
+  font-family: Tahoma, "Trebuchet MS", sans-serif;
+  color: #0A246A;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+
+body[data-page="admin"] main h2 {
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+body[data-page="admin"] main h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+body[data-page="admin"] main .font-serif {
+  font-family: Tahoma, "Trebuchet MS", sans-serif;
+}
+
+body[data-page="admin"] main p.text-muted,
+body[data-page="admin"] main .text-muted {
+  color: #4A4A4A;
+}
+
+body[data-page="admin"] main .admin-card,
+body[data-page="admin"] main .admin-panel > div.bg-sand\/60,
+body[data-page="admin"] main .admin-panel > section > div.bg-sand\/60 {
+  background: #FFFFFF;
+  border: 1px solid #D0D0BF;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+body[data-page="admin"] main .admin-card:hover {
+  transform: none;
+  border-color: #B5B5A2;
+  box-shadow: none;
+}
+
+body[data-page="admin"] main form {
+  background: #F7F7F4;
+  border: 1px solid #D0D0BF;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+body[data-page="admin"] main .admin-revenue-card {
+  background: linear-gradient(180deg, #FFFFF2 0%, #FFF6DC 100%);
+  border-color: #D0D0BF;
+}
+
+body[data-page="admin"] main .admin-revenue-card span:first-child {
+  color: #0A246A;
+}
+
+body[data-page="admin"] main .admin-number {
+  color: #0A246A;
+}
+
+body[data-page="admin"] main .admin-number[data-count-format="currency"] {
+  color: #C85A32;
+}
+
+body[data-page="admin"] .admin-graph-bar.bg-terracotta {
+  background: linear-gradient(180deg, #7DB2F0 0%, #316AC5 60%, #23509B 100%);
+}
+
+body[data-page="admin"] .admin-graph-bar.bg-emerald-700 {
+  background: linear-gradient(180deg, #A6D08A 0%, #4E9A3C 60%, #3A7A2C 100%);
+}
+
+body[data-page="admin"] .admin-progress-bar {
+  background: linear-gradient(180deg, #7DB2F0 0%, #316AC5 100%);
+}
+
+/* ---------------------------------------------------------------------
+   FORM CONTROLS — classic XP borders
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] .admin-label {
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #000000;
+}
+
+body[data-page="admin"] .admin-input,
+body[data-page="admin"] main input[type="text"],
+body[data-page="admin"] main input[type="number"],
+body[data-page="admin"] main input[type="password"],
+body[data-page="admin"] main input[type="email"],
+body[data-page="admin"] main input[type="url"],
+body[data-page="admin"] main textarea,
+body[data-page="admin"] main select,
+body[data-page="admin"] #admin-login input {
+  background: #FFFFFF;
+  border: 1px solid #7F9DB9;
+  border-radius: 0;
+  color: #000000;
+  font-family: Tahoma, sans-serif;
+  font-size: 0.8rem;
+  box-shadow: none;
+  transition: none;
+}
+
+body[data-page="admin"] .admin-input:focus,
+body[data-page="admin"] main input:focus,
+body[data-page="admin"] main textarea:focus,
+body[data-page="admin"] main select:focus,
+body[data-page="admin"] #admin-login input:focus {
+  outline: none;
+  border-color: #316AC5;
+  box-shadow: none;
+  transform: none;
+}
+
+body[data-page="admin"] main select {
+  cursor: pointer;
+}
+
+body[data-page="admin"] main input[type="checkbox"],
+body[data-page="admin"] main input[type="radio"],
+body[data-page="admin"] #admin-login input[type="checkbox"] {
+  accent-color: #316AC5;
+}
+
+/* ---------------------------------------------------------------------
+   BUTTONS — Luna 3D push buttons
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] main button,
+body[data-page="admin"] #admin-login button {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F4F4 10%, #E9E9E9 46%, #DCDCDC 58%, #CFCFCF 100%);
+  border: 1px solid #7F9DB9;
+  border-radius: 3px;
+  color: #000000;
+  font-family: Tahoma, sans-serif;
+  font-weight: 400;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 #FFFFFF;
+  transform: none;
+  transition: background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+body[data-page="admin"] main button:hover,
+body[data-page="admin"] #admin-login button:hover {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFEBBA 42%, #F8D77F 58%, #EFC35C 100%);
+  border-color: #E1A03C;
+  transform: none;
+  box-shadow: 0 0 4px rgba(240, 195, 109, 0.85), inset 0 1px 0 #FFFFFF;
+}
+
+body[data-page="admin"] main button:active,
+body[data-page="admin"] #admin-login button:active {
+  background: linear-gradient(180deg, #D6D6D6 0%, #E2E2E2 46%, #F2F2F2 100%);
+  border-color: #7F9DB9;
+  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.18);
+  transform: none;
+}
+
+body[data-page="admin"] main button:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+body[data-page="admin"] main button:disabled {
+  color: #A0A0A0;
+  text-shadow: none;
+  opacity: 1;
+  background: #EFEFEF;
+}
+
+/* Primary / default button (previously dark) */
+body[data-page="admin"] main button[class*="bg-charcoal"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F6FE 45%, #DCE9F9 58%, #C4DAF3 100%);
+  border: 1px solid #003C74;
+  color: #000000;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 0 0 1px #A9C8EA;
+}
+
+body[data-page="admin"] main button[class*="bg-charcoal"]:hover {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFEBBA 42%, #F8D77F 58%, #EFC35C 100%);
+  border-color: #E1A03C;
+  box-shadow: 0 0 4px rgba(240, 195, 109, 0.85), inset 0 1px 0 #FFFFFF;
+}
+
+body[data-page="admin"] main button[class*="bg-terracotta"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4EA 45%, #FBE1CB 58%, #F5C9A6 100%);
+  border: 1px solid #A35A2A;
+  color: #4A2208;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 0 0 1px #F2D2B6;
+}
+
+body[data-page="admin"] main button[class*="bg-terracotta"]:hover {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFEBBA 42%, #F8D77F 58%, #EFC35C 100%);
+  border-color: #E1A03C;
+}
+
+body[data-page="admin"] main button[class*="bg-red-"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF0EE 45%, #F3D6D2 58%, #EAB9B2 100%);
+  border: 1px solid #A33A2C;
+  color: #7A1B10;
+  font-weight: 700;
+}
+
+body[data-page="admin"] main button[class*="bg-red-"]:hover {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFE3DC 42%, #F8B4A8 58%, #EE9485 100%);
+  border-color: #C0392B;
+}
+
+body[data-page="admin"] main button[class*="bg-emerald"],
+body[data-page="admin"] main button[class*="bg-green"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F9F0 45%, #DCF0D8 58%, #C3E4BC 100%);
+  border: 1px solid #4E7A3F;
+  color: #1C3A12;
+  font-weight: 700;
+}
+
+body[data-page="admin"] main button[class*="bg-emerald"]:hover,
+body[data-page="admin"] main button[class*="bg-green"]:hover {
+  background: linear-gradient(180deg, #FFFDF4 0%, #EDF9E8 42%, #D5EFC9 58%, #B9E0AA 100%);
+  border-color: #4E9A3C;
+}
+
+/* ---------------------------------------------------------------------
+   TABLES — XP list view
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] main table {
+  border: 1px solid #D0D0BF;
+  border-radius: 0;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+body[data-page="admin"] main thead,
+body[data-page="admin"] main thead.bg-sand {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F1F1 50%, #E4E4E4 100%);
+}
+
+body[data-page="admin"] main th {
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.72rem;
+  border-bottom: 1px solid #D0D0BF;
+}
+
+body[data-page="admin"] main td {
+  background: #FFFFFF;
+  border-bottom: 1px solid #EDEDE3;
+}
+
+body[data-page="admin"] main tbody tr:nth-child(even) td {
+  background: #FAFAF6;
+}
+
+body[data-page="admin"] main tbody tr:hover td {
+  background: #D6E5FA;
+}
+
+/* ---------------------------------------------------------------------
+   UPLOAD CONTROLS
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] .admin-upload-box {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F7F4 100%);
+  border: 1px dashed #8CA9C8;
+  border-radius: 3px;
+  color: #0A246A;
+  font-weight: 400;
+}
+
+body[data-page="admin"] .admin-upload-box:hover {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFF0CC 100%);
+  border-color: #E1A03C;
+  transform: none;
+}
+
+body[data-page="admin"] .admin-thumb {
+  border: 1px solid #7F9DB9;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-page="admin"] .admin-thumb button {
+  background: linear-gradient(180deg, #F9A39A 0%, #C43A2B 100%);
+  border: 1px solid #B03425;
+  border-radius: 0;
+  color: #FFFFFF;
+  text-shadow: none;
+}
+
+/* ---------------------------------------------------------------------
+   STATUS CHIPS / CLOUD LOG
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] #cloud-status {
+  font-size: 0.8rem;
+}
+
+body[data-page="admin"] #cloud-status [class*="bg-emerald-100"],
+body[data-page="admin"] main [class*="bg-emerald-100"] {
+  background: #E2F0DC;
+  color: #2C5B1D;
+  border: 1px solid #B3D5A6;
+}
+
+body[data-page="admin"] #cloud-status [class*="bg-red-100"],
+body[data-page="admin"] main [class*="bg-red-100"] {
+  background: #FBE3DF;
+  color: #8A1F12;
+  border: 1px solid #DEB0A8;
+}
+
+body[data-page="admin"] main [class*="bg-amber-100"] {
+  background: #FFF2C9;
+  color: #7A5600;
+  border: 1px solid #E2CC8B;
+}
+
+body[data-page="admin"] main [class*="bg-sky-100"] {
+  background: #E1EEFB;
+  color: #1B4F7A;
+  border: 1px solid #B0CDE6;
+}
+
+body[data-page="admin"] #cloud-log p {
+  border-bottom: 1px dotted #C8C8B8;
+  padding-bottom: 0.3rem;
+  font-size: 0.72rem;
+}
+
+body[data-page="admin"] #cloud-log code,
+body[data-page="admin"] main code {
+  background: #F5F5F5;
+  border: 1px solid #C8C8B8;
+  border-radius: 0;
+  padding: 0 0.25rem;
+  color: #0A246A;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+}
+
+/* ---------------------------------------------------------------------
+   TOAST — XP tooltip
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] #toast-notification {
+  background: #FFFFE1;
+  border: 1px solid #767676;
+  border-radius: 0;
+  color: #000000;
+  text-shadow: none;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+body[data-page="admin"] #toast-notification > span {
+  background: #316AC5;
+}
+
+/* ---------------------------------------------------------------------
+   MOTION / RESPONSIVE
+   --------------------------------------------------------------------- */
+
+body[data-page="admin"] main button,
+body[data-page="admin"] #admin-tabs .admin-tab,
+body[data-page="admin"] main .admin-card {
+  transition-duration: 0.1s;
+}
+
+@media (max-width: 1023px) {
+  body[data-page="admin"] aside {
+    background: transparent;
+  }
+
+  body[data-page="admin"] #admin-tabs {
+    border-radius: 3px;
+    padding: 0.35rem;
+    gap: 0.3rem;
+  }
+
+  body[data-page="admin"] #admin-tabs .admin-tab {
+    border-radius: 2px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.72rem;
+    min-width: max-content;
+  }
+
+  body[data-page="admin"] main {
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 3px rgba(0, 24, 80, 0.18);
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-page="admin"] main {
+    padding: 0.85rem;
+  }
+
+  body[data-page="admin"] main h2 {
+    font-size: 1.1rem;
+  }
+
+  body[data-page="admin"] #admin-login > div {
+    border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="admin"] main button,
+  body[data-page="admin"] #admin-tabs .admin-tab,
+  body[data-page="admin"] main .admin-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
