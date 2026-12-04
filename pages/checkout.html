@@ -126,7 +126,20 @@
         <div id="checkout-summary-items" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
         <div class="border-t border-charcoal/10 pt-4 space-y-2.5 text-sm">
           <div class="flex items-center justify-between"><span class="text-muted">Items Subtotal</span><span id="checkout-subtotal" class="font-semibold text-charcoal">Rs. 0</span></div>
-          <div class="flex items-center justify-between"><span class="text-muted">Nationwide COD Delivery</span><span id="checkout-shipping" class="font-semibold text-charcoal">Rs. 250</span></div>
+          <div class="flex items-center justify-between">
+            <span class="text-muted">Nationwide COD Delivery</span>
+            <span class="flex items-center gap-2 text-right">
+              <span id="checkout-shipping-original" class="text-charcoal/45 line-through">Rs. 250</span>
+              <span id="checkout-shipping" class="font-semibold text-emerald-700">Free Delivery</span>
+            </span>
+          </div>
+          <div id="checkout-coupon-row" class="flex items-center justify-between">
+            <span class="text-muted">
+              Coupon <span id="checkout-coupon-code" class="font-semibold text-charcoal">KINUFREE</span>
+              <span class="ml-1 text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">Auto applied</span>
+            </span>
+            <span id="checkout-coupon-discount" class="font-semibold text-emerald-700">- Rs. 250</span>
+          </div>
           <div class="flex items-center justify-between text-lg font-bold text-charcoal pt-2 border-t border-charcoal/10">
             <span>Grand Total (COD)</span><span id="checkout-grand-total" class="text-terracotta">Rs. 0</span>
           </div>

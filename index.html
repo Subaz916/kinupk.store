@@ -639,7 +639,17 @@
     <div class="p-6 border-t border-charcoal/10 bg-sand/60 space-y-3">
       <div class="flex items-center justify-between text-xs sm:text-sm">
         <span class="text-muted">COD Shipping Fee</span>
-        <span id="drawer-shipping-fee" class="font-medium text-charcoal">Rs. 250</span>
+        <span class="flex items-center gap-2 text-right">
+          <span id="drawer-shipping-original" class="text-charcoal/45 line-through">Rs. 250</span>
+          <span id="drawer-shipping-fee" class="font-semibold text-emerald-700">Free Delivery</span>
+        </span>
+      </div>
+      <div id="drawer-coupon-row" class="flex items-center justify-between text-xs sm:text-sm">
+        <span class="text-muted">
+          Coupon <span id="drawer-coupon-code" class="font-semibold text-charcoal">KINUFREE</span>
+          <span class="ml-1 text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">Auto applied</span>
+        </span>
+        <span id="drawer-coupon-discount" class="font-semibold text-emerald-700">- Rs. 250</span>
       </div>
       <div class="flex items-center justify-between text-base font-semibold text-charcoal">
         <span>Estimated Total (PKR)</span>

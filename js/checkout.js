@@ -1,6 +1,6 @@
     function renderCheckoutSummary() {
       const itemsContainer = document.getElementById("checkout-summary-items");
-      const { subtotal, shipping, grandTotal } = getCartTotals();
+      const { subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, grandTotal } = getCartTotals();
 
       if (cart.length === 0) {
         itemsContainer.innerHTML = `
@@ -23,11 +23,19 @@
           </div>`).join("");
       }
 
-      const delivery = getDeliverySettings();
       document.getElementById("checkout-subtotal").textContent = formatPKR(subtotal);
-      document.getElementById("checkout-shipping").textContent = shipping === 0
-        ? (subtotal === 0 ? "Rs. 0" : delivery.mode === "free" ? "FREE" : `FREE (Above ${formatPKR(delivery.freeThreshold)})`)
-        : formatPKR(shipping);
+      const shippingEl = document.getElementById("checkout-shipping");
+      const shippingOriginalEl = document.getElementById("checkout-shipping-original");
+      const couponRowEl = document.getElementById("checkout-coupon-row");
+      const couponCodeEl = document.getElementById("checkout-coupon-code");
+      const couponDiscountEl = document.getElementById("checkout-coupon-discount");
+      if (shippingOriginalEl) shippingOriginalEl.textContent = shippingBeforeCoupon > 0 ? formatPKR(shippingBeforeCoupon) : "";
+      shippingEl.textContent = subtotal === 0 ? "Rs. 0" : shipping === 0 ? "Free Delivery" : formatPKR(shipping);
+      shippingEl.classList.toggle("text-emerald-700", subtotal > 0 && shipping === 0);
+      shippingEl.classList.toggle("text-charcoal", !(subtotal > 0 && shipping === 0));
+      if (couponRowEl) couponRowEl.style.display = coupon ? "flex" : "none";
+      if (couponCodeEl) couponCodeEl.textContent = coupon ? coupon.code : "";
+      if (couponDiscountEl) couponDiscountEl.textContent = coupon ? `- ${formatPKR(couponDiscount)}` : "";
       document.getElementById("checkout-grand-total").textContent = formatPKR(grandTotal);
     }
 
@@ -75,7 +83,7 @@
         submitBtn.innerHTML = `<span>Confirming COD Dispatch...</span>`;
 
         setTimeout(() => {
-          const { subtotal, shipping, grandTotal } = getCartTotals();
+          const { subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, grandTotal } = getCartTotals();
           const orderId = generateOrderId();
           const orderDate = new Date().toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" });
           const newOrder = {
@@ -85,7 +93,10 @@
             customer: { fullName, phone, email, city, address, landmark },
             items: JSON.parse(JSON.stringify(cart)),
             subtotal,
+            shippingBeforeCoupon,
             shipping,
+            coupon,
+            couponDiscount,
             grandTotal,
             status: "Pending Verification",
             timeline: [

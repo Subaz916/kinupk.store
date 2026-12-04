@@ -76,8 +76,21 @@
     const DEFAULT_DELIVERY_SETTINGS = {
       mode: "charge",
       charge: 250,
-      freeThreshold: 5000
+      freeThreshold: 0
     };
+    const AUTO_FREE_DELIVERY_COUPON = {
+      code: "KINUFREE",
+      label: "Free Delivery Coupon",
+      auto: true,
+      removable: false
+    };
+
+    function getAppliedDeliveryCoupon(subtotal) {
+      const delivery = getDeliverySettings();
+      if (subtotal <= 0 || delivery.mode === "free") return null;
+      if (delivery.charge <= 0) return null;
+      return { ...AUTO_FREE_DELIVERY_COUPON, amount: delivery.charge };
+    }
 
     const BUSINESS_WHATSAPP_NUMBER = "+92 335 0060190";
     const DEFAULT_ADMIN_PASSWORD = "arslanadmin";
@@ -1115,10 +1128,12 @@
       const delivery = getDeliverySettings();
       FREE_SHIPPING_THRESHOLD = delivery.freeThreshold;
       COD_SHIPPING_FEE = delivery.charge;
-      const freeByThreshold = delivery.mode === "charge" && delivery.freeThreshold > 0 && subtotal >= delivery.freeThreshold;
-      const shipping = subtotal === 0 || delivery.mode === "free" || freeByThreshold ? 0 : delivery.charge;
+      const shippingBeforeCoupon = subtotal === 0 || delivery.mode === "free" ? 0 : delivery.charge;
+      const coupon = shippingBeforeCoupon > 0 ? getAppliedDeliveryCoupon(subtotal) : null;
+      const couponDiscount = coupon ? Math.min(shippingBeforeCoupon, Number(coupon.amount) || 0) : 0;
+      const shipping = Math.max(0, shippingBeforeCoupon - couponDiscount);
 
-      return { totalCount, subtotal, shipping, grandTotal: subtotal + shipping };
+      return { totalCount, subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, grandTotal: subtotal + shipping };
     }
 
     function findProduct(productId) {
@@ -1192,7 +1207,14 @@
       lines.push("");
       lines.push("CHARGES");
       lines.push("Subtotal: " + formatPKR(order.subtotal));
-      lines.push("Nationwide COD Delivery: " + (order.shipping === 0 ? "FREE" : formatPKR(order.shipping)));
+      const coupon = order.coupon || (order.shippingBeforeCoupon > 0 && order.shipping === 0 ? { code: "KINUFREE", amount: order.shippingBeforeCoupon } : null);
+      if (coupon) {
+        lines.push("Nationwide COD Delivery: " + formatPKR(order.shippingBeforeCoupon || COD_SHIPPING_FEE || 250));
+        lines.push("Coupon " + coupon.code + " (auto-applied): -" + formatPKR(coupon.amount || order.shippingBeforeCoupon || 0));
+        lines.push("Delivery After Coupon: FREE");
+      } else {
+        lines.push("Nationwide COD Delivery: " + (order.shipping === 0 ? "FREE" : formatPKR(order.shipping)));
+      }
       lines.push("Total Payable on Delivery: " + formatPKR(order.grandTotal));
       return lines;
     }

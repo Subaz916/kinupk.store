@@ -427,23 +427,36 @@
       const summary = document.getElementById("drawer-item-summary");
       const subtotalEl = document.getElementById("cart-subtotal");
       const shippingEl = document.getElementById("drawer-shipping-fee");
+      const shippingOriginalEl = document.getElementById("drawer-shipping-original");
+      const couponRowEl = document.getElementById("drawer-coupon-row");
+      const couponCodeEl = document.getElementById("drawer-coupon-code");
+      const couponDiscountEl = document.getElementById("drawer-coupon-discount");
       const checkoutBtn = document.getElementById("proceed-cod-checkout-btn");
       const freeMsgEl = document.getElementById("free-shipping-msg");
       const freeBarEl = document.getElementById("free-shipping-bar");
-      const { totalCount, subtotal, shipping, grandTotal } = getCartTotals();
+      const { totalCount, subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, grandTotal } = getCartTotals();
       const delivery = getDeliverySettings();
 
       summary.textContent = `${totalCount} ${totalCount === 1 ? "item" : "items"} selected`;
-      shippingEl.textContent = subtotal === 0 ? "Rs. 0" : shipping === 0 ? "FREE" : formatPKR(shipping);
+      if (shippingOriginalEl) shippingOriginalEl.textContent = shippingBeforeCoupon > 0 ? formatPKR(shippingBeforeCoupon) : "";
+      shippingEl.textContent = subtotal === 0 ? "Rs. 0" : shipping === 0 ? "Free Delivery" : formatPKR(shipping);
+      shippingEl.classList.toggle("text-emerald-700", subtotal > 0 && shipping === 0);
+      shippingEl.classList.toggle("text-charcoal", !(subtotal > 0 && shipping === 0));
+      if (couponRowEl) couponRowEl.style.display = coupon ? "flex" : "none";
+      if (couponCodeEl) couponCodeEl.textContent = coupon ? coupon.code : "";
+      if (couponDiscountEl) couponDiscountEl.textContent = coupon ? `- ${formatPKR(couponDiscount)}` : "";
       subtotalEl.textContent = formatPKR(grandTotal);
       checkoutBtn.disabled = cart.length === 0;
 
-      if (delivery.mode === "free" || (delivery.freeThreshold > 0 && subtotal >= delivery.freeThreshold)) {
-        freeMsgEl.innerHTML = `<span class="text-emerald-900 font-bold">✓ You've unlocked FREE Nationwide COD Delivery!</span>`;
+      if (coupon) {
+        freeMsgEl.innerHTML = `<span class="text-emerald-700 font-semibold">Coupon ${escapeHTML(coupon.code)} applied - Free Nationwide COD Delivery!</span>`;
+        freeBarEl.style.width = "100%";
+      } else if (delivery.mode === "free" || (delivery.freeThreshold > 0 && subtotal >= delivery.freeThreshold)) {
+        freeMsgEl.innerHTML = `<span class="text-emerald-700 font-semibold">You've unlocked Free Nationwide COD Delivery!</span>`;
         freeBarEl.style.width = "100%";
       } else if (delivery.freeThreshold > 0) {
         const remaining = delivery.freeThreshold - subtotal;
-        freeMsgEl.innerHTML = `Add <span class="font-bold text-terracotta">${formatPKR(remaining)}</span> more for <span class="font-semibold">FREE COD Delivery</span>`;
+        freeMsgEl.innerHTML = `Add <span class="font-bold text-terracotta">${formatPKR(remaining)}</span> more for <span class="font-semibold">Free COD Delivery</span>`;
         freeBarEl.style.width = `${Math.min(100, Math.round((subtotal / delivery.freeThreshold) * 100))}%`;
       } else {
         freeMsgEl.innerHTML = `Flat <span class="font-bold text-terracotta">${formatPKR(delivery.charge)}</span> delivery on every order`;
