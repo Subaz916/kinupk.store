@@ -1037,13 +1037,13 @@
       text-align: center;
     }
 
-    .site-preloader-ring {
-      width: 3.5rem;
-      height: 3.5rem;
-      border: 2px solid rgba(15, 26, 24, 0.16);
-      border-top-color: #FF7A1A;
-      border-radius: 50%;
-      animation: site-preloader-spin 0.85s linear infinite;
+    .site-preloader-orange {
+      width: 4.25rem;
+      height: 4.25rem;
+      display: block;
+      transform-origin: 50% 55%;
+      animation: site-preloader-spin 1.15s linear infinite;
+      filter: drop-shadow(0 8px 18px rgba(255, 122, 26, 0.25));
     }
 
     .site-preloader-title {
@@ -2981,8 +2981,8 @@
         transition: none;
       }
 
-      .site-preloader-ring {
-        animation-duration: 1.6s;
+      .site-preloader-orange {
+        animation-duration: 2s;
       }
 
       body[data-page="privacy-policy"] *,

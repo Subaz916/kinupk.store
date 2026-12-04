@@ -1364,7 +1364,7 @@
       preloader.setAttribute("aria-live", "polite");
       preloader.innerHTML = `
         <div class="site-preloader-card">
-          <div class="site-preloader-ring"></div>
+          <img src="${siteAssetPath("images/orange-svgrepo-com.svg")}" alt="" class="site-preloader-orange" />
           <div class="site-preloader-title">KINU</div>
         </div>
       `;
