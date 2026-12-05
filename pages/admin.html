@@ -424,6 +424,27 @@
                 <div><label class="admin-label">Free Delivery Above (Rs.)</label><input id="admin-free-threshold" type="number" min="0" step="1" class="admin-input" /><p class="text-[10px] text-muted mt-1">Example: enter 5000 for free delivery above Rs. 5,000. Enter 0 to always charge.</p></div>
               </div>
             </div>
+            <div class="sm:col-span-2 space-y-3 rounded-2xl border border-charcoal/10 bg-ivory/70 p-4">
+              <p class="text-xs font-semibold text-charcoal">Online Transfer Accounts</p>
+              <p class="text-[10px] text-muted">Shown to customers who choose Online Transfer at checkout. Leave a number blank to hide that provider's account details.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="space-y-2 rounded-xl border border-charcoal/10 bg-sand/40 p-3">
+                  <p class="text-[11px] font-bold text-charcoal">Easypaisa</p>
+                  <input id="admin-pay-easypaisa-title" class="admin-input" placeholder="Account title" />
+                  <input id="admin-pay-easypaisa-number" class="admin-input" placeholder="03XX-XXXXXXX" />
+                </div>
+                <div class="space-y-2 rounded-xl border border-charcoal/10 bg-sand/40 p-3">
+                  <p class="text-[11px] font-bold text-charcoal">JazzCash</p>
+                  <input id="admin-pay-jazzcash-title" class="admin-input" placeholder="Account title" />
+                  <input id="admin-pay-jazzcash-number" class="admin-input" placeholder="03XX-XXXXXXX" />
+                </div>
+                <div class="space-y-2 rounded-xl border border-charcoal/10 bg-sand/40 p-3">
+                  <p class="text-[11px] font-bold text-charcoal">SadaPay</p>
+                  <input id="admin-pay-sadapay-title" class="admin-input" placeholder="Account title" />
+                  <input id="admin-pay-sadapay-number" class="admin-input" placeholder="IBAN / Account number" />
+                </div>
+              </div>
+            </div>
             <div class="sm:col-span-2">
               <label class="admin-label">Favicon Image</label>
               <input id="admin-favicon" type="hidden" />

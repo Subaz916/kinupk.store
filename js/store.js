@@ -431,10 +431,13 @@
       const couponRowEl = document.getElementById("drawer-coupon-row");
       const couponCodeEl = document.getElementById("drawer-coupon-code");
       const couponDiscountEl = document.getElementById("drawer-coupon-discount");
+      const spinRowEl = document.getElementById("drawer-spin-row");
+      const spinCodeEl = document.getElementById("drawer-spin-code");
+      const spinDiscountEl = document.getElementById("drawer-spin-discount");
       const checkoutBtn = document.getElementById("proceed-cod-checkout-btn");
       const freeMsgEl = document.getElementById("free-shipping-msg");
       const freeBarEl = document.getElementById("free-shipping-bar");
-      const { totalCount, subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, grandTotal } = getCartTotals();
+      const { totalCount, subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, spinCoupon, spinDiscount, grandTotal } = getCartTotals();
       const delivery = getDeliverySettings();
 
       summary.textContent = `${totalCount} ${totalCount === 1 ? "item" : "items"} selected`;
@@ -445,6 +448,9 @@
       if (couponRowEl) couponRowEl.style.display = coupon ? "flex" : "none";
       if (couponCodeEl) couponCodeEl.textContent = coupon ? coupon.code : "";
       if (couponDiscountEl) couponDiscountEl.textContent = coupon ? `- ${formatPKR(couponDiscount)}` : "";
+      if (spinRowEl) spinRowEl.style.display = spinCoupon && subtotal > 0 ? "flex" : "none";
+      if (spinCodeEl) spinCodeEl.textContent = spinCoupon ? spinCoupon.code : "";
+      if (spinDiscountEl) spinDiscountEl.textContent = spinCoupon ? (spinDiscount > 0 ? `- ${formatPKR(spinDiscount)}` : spinCoupon.label) : "";
       subtotalEl.textContent = formatPKR(grandTotal);
       checkoutBtn.disabled = cart.length === 0;
 

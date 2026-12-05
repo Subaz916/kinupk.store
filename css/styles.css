@@ -993,6 +993,160 @@
       }
     }
 
+    .pdp-desc-text.is-clamped {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .pdp-offer-card {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1rem;
+      overflow: hidden;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(255, 122, 26, 0.24);
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, #21160c 0%, #141414 58%, #1d1712 100%);
+      color: #FFFDF8;
+      box-shadow: 0 18px 40px rgba(20, 20, 20, 0.16);
+    }
+
+    .pdp-offer-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -10%;
+      width: 14rem;
+      height: 14rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 122, 26, 0.28), transparent 68%);
+      pointer-events: none;
+    }
+
+    .pdp-offer-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .pdp-offer-icon {
+      display: grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      flex-shrink: 0;
+      border-radius: 0.85rem;
+      background: rgba(255, 122, 26, 0.16);
+      border: 1px solid rgba(255, 122, 26, 0.4);
+      color: #FFB07A;
+      animation: pdpOfferPulse 2.4s ease-in-out infinite;
+    }
+
+    .pdp-offer-kicker {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFB07A;
+    }
+
+    .pdp-offer-title {
+      margin-top: 0.15rem;
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #FFFDF8;
+    }
+
+    .pdp-offer-clock {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: auto;
+    }
+
+    .pdp-offer-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 3.15rem;
+      padding: 0.4rem 0.2rem 0.35rem;
+      border-radius: 0.7rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pdp-offer-unit span {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .pdp-offer-unit small {
+      margin-top: 0.2rem;
+      font-size: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 248, 0.6);
+    }
+
+    .pdp-offer-sep {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: rgba(255, 253, 248, 0.45);
+    }
+
+    .pdp-offer-track {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .pdp-offer-track span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #FF7A1A, #FFB07A);
+      transition: width 1s linear;
+    }
+
+    @keyframes pdpOfferPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 122, 26, 0); }
+    }
+
+    @media (max-width: 640px) {
+      .pdp-offer-clock {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pdp-offer-icon {
+        animation: none;
+      }
+    }
+
     .pdp-tab-panel.is-hidden {
       display: none;
     }
@@ -5691,6 +5845,276 @@
     @media (prefers-reduced-motion: reduce) {
       body[data-page="lefi-ai"] .kinu-ai-status-dot,
       body[data-page="lefi-ai"] .kinu-ai-live span {
+        animation: none;
+      }
+    }
+
+    .spin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      pointer-events: none;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .spin-modal.hidden {
+      display: none;
+    }
+
+    .spin-card {
+      position: relative;
+      width: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: center;
+      pointer-events: auto;
+      animation: spinCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .spin-close {
+      position: absolute;
+      top: -0.25rem;
+      right: -0.25rem;
+      z-index: 4;
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F15BB5, #9B5DE5);
+      color: #FFFDF8;
+      box-shadow: 0 8px 20px rgba(155, 93, 229, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .spin-close:hover {
+      background: linear-gradient(135deg, #EF476F, #118AB2);
+      transform: scale(1.06);
+    }
+
+    .spin-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C85A32;
+    }
+
+    .spin-eyebrow span {
+      width: 28px;
+      height: 1px;
+      background: rgba(255, 122, 26, 0.45);
+    }
+
+    .spin-title {
+      margin-top: 0.35rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.15rem, 9vw, 3rem);
+      font-weight: 700;
+      line-height: 1;
+      color: #141414;
+    }
+
+    .spin-title span {
+      color: #FF7A1A;
+      font-style: italic;
+    }
+
+    .spin-subtitle {
+      max-width: 310px;
+      margin: 0.55rem auto 0;
+      font-size: 0.74rem;
+      line-height: 1.55;
+      color: #5C5A55;
+    }
+
+    .spin-stage {
+      position: relative;
+      width: min(78vw, 330px);
+      aspect-ratio: 1;
+      margin: 0.85rem auto 0.85rem;
+      filter: drop-shadow(0 16px 30px rgba(155, 93, 229, 0.28));
+    }
+
+    .spin-stage::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 2px rgba(241, 91, 181, 0.28) inset;
+    }
+
+    .spin-stage.is-winner {
+      animation: spinWinPulse 1.1s ease-out 2;
+      filter: drop-shadow(0 0 34px rgba(241, 91, 181, 0.7));
+    }
+
+    .spin-stage.is-winner::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 3px solid rgba(241, 91, 181, 0.85);
+      pointer-events: none;
+      animation: spinWinRing 1.25s ease-out 2;
+    }
+
+    .spin-stage.is-winner .spin-pointer {
+      border-top-color: #FFD166;
+    }
+
+    @keyframes spinWinPulse {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spinWinRing {
+      0% { opacity: 0.9; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.28); }
+    }
+
+    .spin-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 50%;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    .spin-pointer {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      z-index: 3;
+      width: 0;
+      height: 0;
+      transform: translateX(-50%);
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 28px solid #F15BB5;
+      filter: drop-shadow(0 3px 3px rgba(155, 93, 229, 0.4));
+    }
+
+    .spin-spin-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      width: 27%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 4px solid #FFFDF8;
+      background: linear-gradient(135deg, #EF476F, #9B5DE5 55%, #118AB2);
+      color: #FFFDF8;
+      box-shadow: 0 10px 24px rgba(155, 93, 229, 0.4);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .spin-spin-btn span {
+      font-size: clamp(0.65rem, 2.7vw, 0.95rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .spin-spin-btn:not(:disabled):hover {
+      background: linear-gradient(135deg, #F15BB5, #118AB2 55%, #06D6A0);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .spin-spin-btn:disabled {
+      cursor: default;
+      opacity: 0.88;
+    }
+
+    .spin-result {
+      margin-top: 0.25rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 1.1rem;
+      border: 1px solid rgba(255, 122, 26, 0.35);
+      background: linear-gradient(135deg, #FFF6EC, #FFE3C7);
+      animation: spinResultIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .spin-result.hidden {
+      display: none;
+    }
+
+    .spin-result-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #141414;
+    }
+
+    .spin-result-detail {
+      margin-top: 0.25rem;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      color: #5C5A55;
+    }
+
+    .spin-hint {
+      margin-top: 0.7rem;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5C5A55;
+    }
+
+    @keyframes spinCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes spinResultIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .spin-card {
+        padding: 0;
+      }
+
+      .spin-stage {
+        width: min(82vw, 310px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-card,
+      .spin-result {
         animation: none;
       }
     }

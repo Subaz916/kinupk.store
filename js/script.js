@@ -84,6 +84,57 @@
       auto: true,
       removable: false
     };
+    const SPIN_REWARD_STORAGE_KEY = "kinu-spin-reward-v3";
+    const SPIN_REWARD_TTL_MS = 24 * 60 * 60 * 1000;
+
+    function readSpinReward() {
+      try {
+        const raw = localStorage.getItem(SPIN_REWARD_STORAGE_KEY);
+        if (!raw) return null;
+        const reward = JSON.parse(raw);
+        if (!reward || !reward.code || !Number.isFinite(Number(reward.expiresAt))) return null;
+        if (Date.now() >= Number(reward.expiresAt)) {
+          localStorage.removeItem(SPIN_REWARD_STORAGE_KEY);
+          return null;
+        }
+        return reward;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function getActiveSpinCoupon() {
+      const reward = readSpinReward();
+      if (!reward) return null;
+      return {
+        ...reward,
+        label: reward.label || "Spin Reward",
+        auto: true,
+        removable: false
+      };
+    }
+
+    function saveSpinReward(prize) {
+      if (!prize) return null;
+      const reward = {
+        code: prize.code,
+        label: prize.label,
+        type: prize.type,
+        value: Number(prize.value) || 0,
+        wonAt: Date.now(),
+        expiresAt: Date.now() + SPIN_REWARD_TTL_MS
+      };
+      try {
+        localStorage.setItem(SPIN_REWARD_STORAGE_KEY, JSON.stringify(reward));
+      } catch (error) {}
+      return reward;
+    }
+
+    function clearSpinReward() {
+      try {
+        localStorage.removeItem(SPIN_REWARD_STORAGE_KEY);
+      } catch (error) {}
+    }
 
     function getAppliedDeliveryCoupon(subtotal) {
       const delivery = getDeliverySettings();
@@ -115,17 +166,28 @@
     let lastOrderId = "";
 
     const ORDER_STATUS_STEPS = [
+      "Payment Pending",
+      "Payment Verified",
       "Pending Verification",
       "Order Verified",
       "Preparing Parcel",
       "Handed to Courier",
       "Out for Delivery",
-      "Delivered — Pay Cash",
+      "Delivered - Pay Cash",
+      "Delivered - Payment Complete",
       "Place Product Review"
     ];
 
     function formatPKR(amount) {
       return "Rs. " + Math.round(amount).toLocaleString("en-PK");
+    }
+
+    function getOrderStatusSteps(order) {
+      const online = isOnlineTransferOrder(order);
+      return ORDER_STATUS_STEPS.filter((status) => {
+        if (online) return !["Pending Verification", "Delivered - Pay Cash"].includes(status);
+        return !["Payment Pending", "Payment Verified", "Delivered - Payment Complete"].includes(status);
+      }).filter((status) => status !== "Place Product Review");
     }
 
     // =========================================================================
@@ -300,15 +362,43 @@
       image: "assets/images/kids-toys.jpg"
     };
 
+    const DEFAULT_PAYMENT_ACCOUNTS = {
+      easypaisa: {
+        id: "easypaisa",
+        name: "Easypaisa",
+        image: "assets/payments/easypaisa.png",
+        accountTitle: "MUHAMMAD JAMIL",
+        accountNumber: "03127878734"
+      },
+      jazzcash: {
+        id: "jazzcash",
+        name: "JazzCash",
+        image: "assets/payments/jazzcash.png",
+        accountTitle: "MUHAMMAD JAMIL",
+        accountNumber: "03127878734"
+      },
+      sadapay: {
+        id: "sadapay",
+        name: "SadaPay",
+        image: "assets/payments/sadapay.png",
+        accountTitle: "MUHAMMAD JAMIL",
+        accountNumber: "03127878734"
+      }
+    };
+
+    function getDefaultPaymentAccounts() {
+      return JSON.parse(JSON.stringify(DEFAULT_PAYMENT_ACCOUNTS));
+    }
+
     function getDefaultSiteConfig() {
       return {
         brandName: "KINU",
         brandSub: "Kharidari Is Now Unlimited.",
         favicon: DEFAULT_FAVICON,
-        topBanner: "Complimentary Nationwide COD Delivery on Orders Over Rs. 5,000 • Open-Parcel Inspection Available",
+        topBanner: "Complimentary Nationwide COD Delivery on Orders Over Rs. 5,000 �?� Open-Parcel Inspection Available",
         whatsappBusiness: BUSINESS_WHATSAPP_NUMBER,
         footerDescription: "Contemporary Pakistani & international fashion house dedicated to architectural tailoring, heavyweight street essentials, and nationwide Cash on Delivery.",
-        footerCopyright: "© 2026 KINU. All rights reserved. Prices in PKR (Rs.).",
+        footerCopyright: "Ac 2026 KINU. All rights reserved. Prices in PKR (Rs.).",
         sections: {
           banner: true, hero: true, philosophy: true, categories: true,
           featured: true, newArrivals: true, editorial: true, catalog: true,
@@ -333,6 +423,7 @@
         ],
         productInfo: JSON.parse(JSON.stringify(DEFAULT_PRODUCT_INFO)),
         delivery: { ...DEFAULT_DELIVERY_SETTINGS },
+        paymentAccounts: getDefaultPaymentAccounts(),
         slides: [],
 
         categories: [{ ...KIDS_TOYS_CATEGORY }],
@@ -371,6 +462,10 @@
           sizeRows: Array.isArray(saved.productInfo?.sizeRows) ? saved.productInfo.sizeRows : defaults.productInfo.sizeRows
         },
         delivery: { ...defaults.delivery, ...(saved.delivery || {}) },
+        paymentAccounts: Object.keys(defaults.paymentAccounts).reduce((accounts, key) => {
+          accounts[key] = { ...defaults.paymentAccounts[key], ...((saved.paymentAccounts || {})[key] || {}) };
+          return accounts;
+        }, {}),
         slides: Array.isArray(saved.slides) ? saved.slides : defaults.slides,
         categories: Array.isArray(saved.categories) ? saved.categories : defaults.categories,
         footerColumns: Array.isArray(saved.footerColumns) ? saved.footerColumns : defaults.footerColumns
@@ -393,6 +488,22 @@
     }
 
     let siteConfig = mergeSiteConfig(null);
+
+    function getPaymentAccounts() {
+      const defaults = getDefaultPaymentAccounts();
+      const saved = siteConfig.paymentAccounts || {};
+      return Object.keys(defaults).reduce((accounts, key) => {
+        accounts[key] = { ...defaults[key], ...(saved[key] || {}) };
+        return accounts;
+      }, {});
+    }
+
+    function isOnlineTransferOrder(order) {
+      return Boolean(order) && (
+        order.paymentMethod === "Online Transfer" ||
+        (order.payment && order.payment.method === "Online Transfer")
+      );
+    }
 
     function getProductInfoSettings() {
       const saved = siteConfig.productInfo || {};
@@ -1132,8 +1243,17 @@
       const coupon = shippingBeforeCoupon > 0 ? getAppliedDeliveryCoupon(subtotal) : null;
       const couponDiscount = coupon ? Math.min(shippingBeforeCoupon, Number(coupon.amount) || 0) : 0;
       const shipping = Math.max(0, shippingBeforeCoupon - couponDiscount);
+      const spinCoupon = getActiveSpinCoupon();
+      let spinDiscount = 0;
+      if (spinCoupon && subtotal > 0) {
+        if (spinCoupon.type === "percent") spinDiscount = Math.round(subtotal * spinCoupon.value / 100);
+        else if (spinCoupon.type === "fixed") spinDiscount = Number(spinCoupon.value) || 0;
+        else if (spinCoupon.type === "free_delivery") spinDiscount = Math.min(shipping, delivery.charge);
+      }
+      spinDiscount = Math.max(0, Math.min(subtotal, spinDiscount));
+      const grandTotal = Math.max(0, subtotal - spinDiscount + shipping);
 
-      return { totalCount, subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, grandTotal: subtotal + shipping };
+      return { totalCount, subtotal, shippingBeforeCoupon, shipping, coupon, couponDiscount, spinCoupon, spinDiscount, grandTotal };
     }
 
     function findProduct(productId) {
@@ -1183,6 +1303,9 @@
         "Order Reference: " + order.orderId,
         "Order Date: " + order.orderDate,
         "Status: " + (order.status || "Pending Verification"),
+        "Payment: " + (isOnlineTransferOrder(order)
+          ? "Online Transfer - " + ((order.payment && order.payment.provider) || "Mobile Wallet") + " (" + ((order.payment && order.payment.status) || "Pending Verification") + ")"
+          : "Cash on Delivery"),
         "",
         "CUSTOMER DETAILS",
         "Name: " + (order.customer.fullName || "Not provided"),
@@ -1215,17 +1338,31 @@
       } else {
         lines.push("Nationwide COD Delivery: " + (order.shipping === 0 ? "FREE" : formatPKR(order.shipping)));
       }
-      lines.push("Total Payable on Delivery: " + formatPKR(order.grandTotal));
+      if (order.spinCoupon) {
+        lines.push("Spin Reward " + order.spinCoupon.code + ": " + (Number(order.spinDiscount) > 0 ? "-" + formatPKR(order.spinDiscount) : order.spinCoupon.label));
+      }
+      lines.push(isOnlineTransferOrder(order)
+        ? "Total Paid Online: " + formatPKR(order.grandTotal)
+        : "Total Payable on Delivery: " + formatPKR(order.grandTotal));
+      if (isOnlineTransferOrder(order) && order.payment) {
+        lines.push("");
+        lines.push("ONLINE PAYMENT");
+        lines.push("Provider: " + (order.payment.provider || "Online Transfer"));
+        lines.push("Account Title: " + (order.payment.accountTitle || "KINU"));
+        lines.push("Account Number: " + (order.payment.accountNumber || "Shared on WhatsApp"));
+        lines.push("Payment Status: " + ((order.payment && order.payment.status) || "Pending Verification"));
+        lines.push("Payment Screenshot: Attached in order record");
+      }
       return lines;
     }
 
     function buildOrderWhatsAppLink(order) {
       const number = normalizeWhatsAppNumber(siteConfig.whatsappBusiness || BUSINESS_WHATSAPP_NUMBER);
       if (!number || !order) return "";
-
-      const lines = getOrderDetailsLines(order, "COD ORDER VERIFICATION");
+      const online = isOnlineTransferOrder(order);
+      const lines = getOrderDetailsLines(order, online ? "ONLINE PAYMENT VERIFICATION" : "COD ORDER VERIFICATION");
       lines.push("");
-      lines.push("Please confirm this Cash on Delivery order.");
+      lines.push(online ? "Please verify this online payment order." : "Please confirm this Cash on Delivery order.");
 
       return "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n"));
     }
@@ -1245,10 +1382,13 @@
       if (!order) return "";
       const number = normalizeWhatsAppNumber(order.customer.phone);
       if (!number) return "";
-      const lines = getOrderDetailsLines(order, "COD ORDER CONFIRMATION");
+      const online = isOnlineTransferOrder(order);
+      const lines = getOrderDetailsLines(order, online ? "ONLINE PAYMENT ORDER" : "COD ORDER CONFIRMATION");
       lines.push("");
       lines.push("Thank you for shopping with KINU.");
-      lines.push("Your order is confirmed. Payment will be collected in cash on delivery.");
+      lines.push(online
+        ? "Payment screenshot received. Verification is pending and will complete within 5 minutes."
+        : "Your order is confirmed. Payment will be collected in cash on delivery.");
       lines.push("Please reply to this message if any detail needs correction.");
       return "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n"));
     }
@@ -1266,11 +1406,14 @@
       const exact = ORDER_STATUS_STEPS.indexOf(order.status);
       if (exact >= 0) return exact;
       const status = String(order.status || "").toLowerCase();
-      if (status.includes("verified")) return 1;
-      if (status.includes("prepar")) return 2;
-      if (status.includes("courier")) return 3;
-      if (status.includes("out for delivery")) return 4;
-      if (status.includes("delivered") || status.includes("completed")) return 5;
+      if (status.includes("payment pending")) return 0;
+      if (status.includes("payment verified")) return 1;
+      if (status.includes("pending verification")) return 2;
+      if (status.includes("verified")) return 3;
+      if (status.includes("prepar")) return 4;
+      if (status.includes("courier")) return 5;
+      if (status.includes("out for delivery")) return 6;
+      if (status.includes("delivered") || status.includes("completed")) return 7;
       return 0;
     }
 
@@ -1281,12 +1424,22 @@
 
       const statusIndex = ORDER_STATUS_STEPS.indexOf(status);
       order.status = status;
-      if (status === "Delivered — Pay Cash") order.completedAt = new Date().toISOString();
+      if (status === "Delivered - Pay Cash") order.completedAt = new Date().toISOString();
       else delete order.completedAt;
 
+      if (status.startsWith("Delivered")) order.completedAt = new Date().toISOString();
+      if (order.payment && typeof order.payment === "object") {
+        if (status === "Payment Pending") order.payment.status = "Pending";
+        if (status === "Payment Verified") {
+          order.payment.status = "Verified";
+          order.payment.verifiedAt = new Date().toISOString();
+        }
+      }
+
       if (Array.isArray(order.timeline)) {
-        order.timeline.forEach((stage, idx) => {
-          stage.done = idx <= statusIndex;
+        order.timeline.forEach((stage) => {
+          const stageIndex = ORDER_STATUS_STEPS.indexOf(stage.label);
+          stage.done = stageIndex >= 0 && stageIndex <= statusIndex;
         });
       }
       saveOrders();
@@ -1321,8 +1474,8 @@
       const totalOrders = placedOrders.length;
       const revenue = placedOrders.reduce((sum, order) => sum + Number(order.grandTotal || 0), 0);
       const itemsSold = placedOrders.reduce((sum, order) => sum + (order.items || []).reduce((qty, item) => qty + Number(item.qty || 0), 0), 0);
-      const pending = placedOrders.filter((order) => getOrderStatusIndex(order) < 5).length;
-      const delivered = placedOrders.filter((order) => getOrderStatusIndex(order) >= 5).length;
+      const pending = placedOrders.filter((order) => !isCompletedOrder(order)).length;
+      const delivered = placedOrders.filter((order) => isCompletedOrder(order)).length;
       const productCounts = {};
 
       placedOrders.forEach((order) => {
@@ -1337,6 +1490,45 @@
         .map(([name, qty]) => ({ name, qty }));
 
       return { totalOrders, revenue, itemsSold, pending, delivered, topProducts };
+    }
+
+    let receiptPaymentCountdownId = null;
+
+    function startReceiptPaymentCountdown(order) {
+      const panel = document.getElementById("receipt-payment-pending");
+      const clock = document.getElementById("receipt-payment-countdown");
+      const note = document.getElementById("receipt-payment-wait-text");
+      if (receiptPaymentCountdownId) {
+        clearInterval(receiptPaymentCountdownId);
+        receiptPaymentCountdownId = null;
+      }
+      if (!panel || !isOnlineTransferOrder(order) || order.status !== "Payment Pending") {
+        if (panel) panel.classList.add("hidden");
+        return;
+      }
+      panel.classList.remove("hidden");
+      const payment = order.payment || {};
+      const submittedAt = Date.parse(payment.submittedAt || order.createdAt || "") || Date.now();
+      const deadline = submittedAt + 5 * 60 * 1000;
+      const pad = (value) => String(value).padStart(2, "0");
+      if (note) note.textContent = "We received your payment screenshot. Please wait 5 minutes while our team verifies it.";
+      const tick = () => {
+        const remaining = Math.max(0, deadline - Date.now());
+        if (clock) {
+          const total = Math.ceil(remaining / 1000);
+          clock.textContent = `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
+        }
+        if (remaining <= 0) {
+          if (note) note.textContent = "Verification is taking a little longer. Check tracking for the latest update.";
+          if (clock) clock.textContent = "00:00";
+          if (receiptPaymentCountdownId) {
+            clearInterval(receiptPaymentCountdownId);
+            receiptPaymentCountdownId = null;
+          }
+        }
+      };
+      tick();
+      if (deadline > Date.now()) receiptPaymentCountdownId = setInterval(tick, 1000);
     }
 
     function renderReceipt(order) {
@@ -1356,6 +1548,31 @@
       set("receipt-subtotal", formatPKR(order.subtotal));
       set("receipt-shipping", order.shipping === 0 ? "FREE" : formatPKR(order.shipping));
       set("receipt-grand-total", formatPKR(order.grandTotal));
+
+      const online = isOnlineTransferOrder(order);
+      const payment = order.payment || {};
+      set("receipt-status-badge", online ? `${order.status || "Payment Pending"} - Online Transfer` : "Order Confirmed - COD Scheduled");
+      set("receipt-title", online ? "Online Payment Receipt" : "Official COD Receipt");
+      set("receipt-subtitle", online ? "KINU - Payment verification pending" : "KINU - Atelier Dispatch Invoice");
+      set("receipt-shipping-label", online ? "Nationwide Delivery" : "Nationwide COD Delivery");
+      set("receipt-total-label", online ? "Total Paid Online" : "Total Payable on Delivery (COD)");
+      set("receipt-payment-method", online
+        ? `${payment.provider || "Online Transfer"} - ${payment.accountNumber || "Account details shared on WhatsApp"}`
+        : "Cash on Delivery");
+
+      const paymentDetails = document.getElementById("receipt-payment-details");
+      if (paymentDetails) paymentDetails.classList.toggle("hidden", !online);
+      const screenshot = document.getElementById("receipt-payment-screenshot");
+      if (screenshot) {
+        if (online && payment.screenshot) {
+          screenshot.src = payment.screenshot;
+          screenshot.classList.remove("hidden");
+        } else {
+          screenshot.removeAttribute("src");
+          screenshot.classList.add("hidden");
+        }
+      }
+      startReceiptPaymentCountdown(order);
 
       const tbody = document.getElementById("receipt-items-tbody");
       if (tbody) {

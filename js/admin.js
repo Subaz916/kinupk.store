@@ -599,8 +599,8 @@
     function renderAdminOrders() {
       const filter = document.getElementById("admin-order-filter").value;
       const list = placedOrders.filter((order) => {
-        if (filter === "pending") return getOrderStatusIndex(order) < 5;
-        if (filter === "delivered") return getOrderStatusIndex(order) >= 5;
+        if (filter === "pending") return !isCompletedOrder(order);
+        if (filter === "delivered") return isCompletedOrder(order);
         return true;
       });
 
@@ -622,7 +622,7 @@
             <div>
               <label class="admin-label">Order Status</label>
               <select onchange="adminSetStatus('${order.orderId}', this.value)" class="admin-input">
-                ${ORDER_STATUS_STEPS.slice(0, 6).map((status) => `<option value="${status}" ${order.status === status ? "selected" : ""}>${status}</option>`).join("")}
+                ${getOrderStatusSteps(order).map((status) => `<option value="${status}" ${order.status === status ? "selected" : ""}>${status}</option>`).join("")}
               </select>
             </div>
             <div>
@@ -630,6 +630,15 @@
               <p class="text-xs pt-2">${escapeHTML(order.customer.fullName)} &bull; ${escapeHTML(order.customer.phone)}</p>
             </div>
           </div>
+          ${isOnlineTransferOrder(order) ? `
+          <div class="p-3 rounded-xl border border-terracotta/25 bg-terracotta/5 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Online Transfer - ${escapeHTML((order.payment && order.payment.provider) || "Payment")}</p>
+              <p class="text-xs text-charcoal mt-0.5">${escapeHTML((order.payment && order.payment.accountTitle) || "KINU")} &bull; ${escapeHTML((order.payment && order.payment.accountNumber) || "No account set")}</p>
+              <p class="text-[11px] text-muted">Payment status: ${escapeHTML((order.payment && order.payment.status) || "Pending")}</p>
+            </div>
+            ${order.payment && order.payment.screenshot ? `<a href="${order.payment.screenshot}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-full bg-charcoal text-ivory text-[11px] font-semibold"><i class="fa-solid fa-image"></i> View Screenshot</a>` : '<span class="text-[11px] text-red-700 font-semibold">No screenshot attached</span>'}
+          </div>` : ""}
         </div>`).join("") : '<p class="text-xs text-muted">No orders match this filter.</p>';
     }
 
@@ -1250,6 +1259,14 @@
       document.getElementById("admin-favicon").value = siteConfig.favicon;
       setSinglePreview("admin-favicon-preview", siteConfig.favicon, "Favicon image", "removeFaviconImage()");
       document.getElementById("admin-whatsapp").value = siteConfig.whatsappBusiness || "";
+      const accounts = getPaymentAccounts();
+      ["easypaisa", "jazzcash", "sadapay"].forEach((key) => {
+        const account = accounts[key] || {};
+        const titleEl = document.getElementById(`admin-pay-${key}-title`);
+        const numberEl = document.getElementById(`admin-pay-${key}-number`);
+        if (titleEl) titleEl.value = account.accountTitle || "";
+        if (numberEl) numberEl.value = account.accountNumber || "";
+      });
     }
 
     function logAdminAction(action, entity, entityId, detail) {
@@ -1528,6 +1545,11 @@
         };
         next.favicon = document.getElementById("admin-favicon").value.trim() || getDefaultSiteConfig().favicon;
         next.whatsappBusiness = document.getElementById("admin-whatsapp").value;
+        next.paymentAccounts = getDefaultPaymentAccounts();
+        ["easypaisa", "jazzcash", "sadapay"].forEach((key) => {
+          next.paymentAccounts[key].accountTitle = document.getElementById(`admin-pay-${key}-title`).value.trim() || "KINU";
+          next.paymentAccounts[key].accountNumber = document.getElementById(`admin-pay-${key}-number`).value.trim();
+        });
         saveSiteConfig(next);
         showToast(newPassword ? "Settings and password saved." : "Settings saved.");
       });

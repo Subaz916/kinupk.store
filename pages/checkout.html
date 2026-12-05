@@ -50,8 +50,8 @@
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
-        <span class="hidden sm:inline">100% Cash on Delivery</span>
-        <span class="sm:hidden">COD</span>
+        <span class="hidden sm:inline">COD &amp; Online Payment</span>
+        <span class="sm:hidden">Pay</span>
       </span>
     </div>
   </header>
@@ -62,7 +62,7 @@
         <div>
           <span class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta">Step 1 of 1</span>
           <h1 class="font-serif text-3xl font-semibold text-charcoal mt-1">Delivery Details (Pakistan)</h1>
-          <p class="text-xs sm:text-sm text-muted mt-1">Complete your shipping address below to dispatch your parcel via Cash on Delivery.</p>
+          <p class="text-xs sm:text-sm text-muted mt-1">Complete your shipping address below, then pay by Cash on Delivery or Online Transfer.</p>
         </div>
 
         <form id="cod-order-form" class="space-y-4">
@@ -104,18 +104,107 @@
               class="w-full px-4 py-3 text-sm bg-ivory border border-charcoal/15 rounded-xl focus:outline-none focus:border-terracotta" />
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl bg-ivory border-2 border-charcoal space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="w-5 h-5 rounded-full border-4 border-terracotta bg-white inline-block shrink-0"></span>
-                <span class="font-semibold text-sm sm:text-base text-charcoal">Cash on Delivery (COD)</span>
+          <div class="space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-charcoal">Payment Method</p>
+
+            <label for="payment-method-cod" class="block cursor-pointer">
+              <input type="radio" id="payment-method-cod" name="payment-method" value="cod" class="peer sr-only" checked />
+              <div id="payment-cod-card" class="p-4 sm:p-5 rounded-2xl bg-ivory border-2 border-charcoal transition">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-full border-4 border-terracotta bg-white inline-block shrink-0"></span>
+                    <span class="font-semibold text-sm sm:text-base text-charcoal">Cash on Delivery (COD)</span>
+                  </div>
+                  <span id="payment-cod-badge" class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-bold uppercase tracking-wider shrink-0">Selected</span>
+                </div>
+                <p class="text-xs text-muted pl-8 pt-2 leading-relaxed">Pay in cash upon receiving your parcel at your doorstep. Open-parcel inspection available before payment.</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-bold uppercase tracking-wider shrink-0">Selected</span>
+            </label>
+
+            <label for="payment-method-online" class="block cursor-pointer">
+              <input type="radio" id="payment-method-online" name="payment-method" value="online" class="peer sr-only" />
+              <div id="payment-online-card" class="p-4 sm:p-5 rounded-2xl bg-ivory border-2 border-charcoal/15 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-full border-4 border-charcoal/25 bg-white inline-block shrink-0"></span>
+                    <span class="font-semibold text-sm sm:text-base text-charcoal">Online Transfer</span>
+                  </div>
+                  <span id="payment-online-badge" class="hidden px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-bold uppercase tracking-wider shrink-0">Selected</span>
+                </div>
+                <p class="text-xs text-muted pl-8 pt-2 leading-relaxed">Send payment to Easypaisa, JazzCash, or SadaPay. Attach a screenshot and wait 5 minutes for verification.</p>
+              </div>
+            </label>
+
+            <div id="online-payment-panel" class="hidden space-y-4 p-4 sm:p-5 rounded-2xl bg-sand/60 border border-charcoal/10">
+              <div class="space-y-2">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-charcoal">Choose Your Wallet</p>
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" id="online-provider-easypaisa" name="online-provider" value="easypaisa" class="peer sr-only" checked />
+                    <div class="online-provider-card p-2 rounded-xl bg-ivory border-2 border-charcoal/15 peer-checked:border-terracotta transition">
+                      <img src="../assets/payments/easypaisa.png" alt="Easypaisa" class="w-full h-14 sm:h-16 object-contain" />
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" id="online-provider-jazzcash" name="online-provider" value="jazzcash" class="peer sr-only" />
+                    <div class="online-provider-card p-2 rounded-xl bg-ivory border-2 border-charcoal/15 peer-checked:border-terracotta transition">
+                      <img src="../assets/payments/jazzcash.png" alt="JazzCash" class="w-full h-14 sm:h-16 object-contain" />
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" id="online-provider-sadapay" name="online-provider" value="sadapay" class="peer sr-only" />
+                    <div class="online-provider-card p-2 rounded-xl bg-ivory border-2 border-charcoal/15 peer-checked:border-terracotta transition">
+                      <img src="../assets/payments/sadapay.png" alt="SadaPay" class="w-full h-14 sm:h-16 object-contain" />
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-charcoal text-ivory p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta" id="online-provider-label">Easypaisa Account</p>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold uppercase tracking-wider">Send exact amount</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-wider text-ivory/60">Account Title</p>
+                    <p id="online-account-title" class="text-sm font-semibold truncate">MUHAMMAD JAMIL</p>
+                  </div>
+                  <div class="min-w-0 text-right">
+                    <p class="text-[10px] uppercase tracking-wider text-ivory/60">Amount to Send</p>
+                    <p id="online-account-amount" class="text-lg font-bold text-terracotta">Rs. 0</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                  <div class="min-w-0">
+                    <p class="text-[10px] uppercase tracking-wider text-ivory/60">Account Number / IBAN</p>
+                    <p id="online-account-number" class="text-sm sm:text-base font-mono font-bold truncate">03127878734</p>
+                  </div>
+                  <button type="button" id="online-copy-account-btn" class="shrink-0 px-3 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-[11px] font-semibold transition"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+                </div>
+                <p id="online-account-warning" class="hidden text-[11px] text-amber-300 leading-relaxed">Account number is not set. Contact us on WhatsApp before sending payment.</p>
+              </div>
+
+              <div class="space-y-1.5 text-xs text-muted leading-relaxed">
+                <p class="font-semibold text-charcoal flex items-center gap-2"><i class="fa-solid fa-list-ol text-terracotta"></i> How to pay</p>
+                <p>1. Open your wallet app and choose Send Money.</p>
+                <p>2. Enter the account number above and send the exact amount.</p>
+                <p>3. Take a clear screenshot of the successful transaction.</p>
+                <p>4. Attach the screenshot below, then place your order.</p>
+              </div>
+
+              <div class="space-y-2">
+                <label for="online-screenshot" class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal">Attach Payment Screenshot <span class="text-terracotta">*</span></label>
+                <input id="online-screenshot" type="file" accept="image/*" class="block w-full text-xs text-muted file:mr-3 file:px-4 file:py-2.5 file:rounded-full file:border-0 file:bg-charcoal file:text-ivory file:text-xs file:font-semibold cursor-pointer" />
+                <p id="online-screenshot-name" class="text-[11px] text-muted">No screenshot attached yet.</p>
+                <div id="online-screenshot-preview" class="hidden">
+                  <img id="online-screenshot-preview-img" alt="Payment screenshot preview" class="w-full max-h-64 object-contain rounded-xl border border-charcoal/10 bg-ivory" />
+                </div>
+              </div>
             </div>
-            <p class="text-xs text-muted pl-8 leading-relaxed">Pay in cash upon receiving your parcel at your doorstep. Open-parcel inspection available before payment.</p>
           </div>
 
-          <button type="submit" id="place-cod-order-btn" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm sm:text-base font-semibold tracking-wide transition shadow-lg flex items-center justify-center gap-2">
+          <button type="submit" id="place-order-btn" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm sm:text-base font-semibold tracking-wide transition shadow-lg flex items-center justify-center gap-2">
             <span>Confirm Cash on Delivery Order</span>
           </button>
         </form>
@@ -127,7 +216,7 @@
         <div class="border-t border-charcoal/10 pt-4 space-y-2.5 text-sm">
           <div class="flex items-center justify-between"><span class="text-muted">Items Subtotal</span><span id="checkout-subtotal" class="font-semibold text-charcoal">Rs. 0</span></div>
           <div class="flex items-center justify-between">
-            <span class="text-muted">Nationwide COD Delivery</span>
+            <span class="text-muted">Nationwide Delivery</span>
             <span class="flex items-center gap-2 text-right">
               <span id="checkout-shipping-original" class="text-charcoal/45 line-through">Rs. 250</span>
               <span id="checkout-shipping" class="font-semibold text-emerald-700">Free Delivery</span>
@@ -140,8 +229,15 @@
             </span>
             <span id="checkout-coupon-discount" class="font-semibold text-emerald-700">- Rs. 250</span>
           </div>
+          <div id="checkout-spin-row" class="hidden items-center justify-between">
+            <span class="text-muted">
+              Spin reward <span id="checkout-spin-code" class="font-semibold text-charcoal">SPIN7</span>
+              <span class="ml-1 text-[9px] font-bold uppercase tracking-wider text-terracotta bg-terracotta/10 px-1.5 py-0.5 rounded-full">2 hours</span>
+            </span>
+            <span id="checkout-spin-discount" class="font-semibold text-emerald-700">- Rs. 0</span>
+          </div>
           <div class="flex items-center justify-between text-lg font-bold text-charcoal pt-2 border-t border-charcoal/10">
-            <span>Grand Total (COD)</span><span id="checkout-grand-total" class="text-terracotta">Rs. 0</span>
+            <span>Grand Total</span><span id="checkout-grand-total" class="text-terracotta">Rs. 0</span>
           </div>
         </div>
       </div>
@@ -152,9 +248,9 @@
     <div id="printable-receipt-card" class="bg-white p-5 sm:p-10 rounded-3xl border border-charcoal/15 shadow-xl space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal/10 pb-6">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">✓ Order Confirmed &bull; COD Scheduled</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Official COD Receipt</h2>
-          <p class="text-xs text-muted mt-1">KINU &bull; Atelier Dispatch Invoice</p>
+          <span id="receipt-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">✓ Order Confirmed &bull; COD Scheduled</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" id="receipt-title">Official COD Receipt</h2>
+          <p class="text-xs text-muted mt-1" id="receipt-subtitle">KINU &bull; Atelier Dispatch Invoice</p>
         </div>
         <div class="sm:text-right space-y-1">
           <p class="text-xs text-muted uppercase tracking-wider">Order Reference</p>
@@ -189,9 +285,31 @@
 
       <div class="border-t border-charcoal/15 pt-4 space-y-2 text-sm">
         <div class="flex justify-between"><span class="text-muted">Subtotal</span><span id="receipt-subtotal" class="font-medium text-charcoal"></span></div>
-        <div class="flex justify-between"><span class="text-muted">Nationwide COD Delivery</span><span id="receipt-shipping" class="font-medium text-charcoal"></span></div>
+        <div class="flex justify-between"><span class="text-muted" id="receipt-shipping-label">Nationwide COD Delivery</span><span id="receipt-shipping" class="font-medium text-charcoal"></span></div>
         <div class="flex justify-between items-center text-lg font-bold text-charcoal pt-2 border-t border-charcoal/10">
-          <span>Total Payable on Delivery (COD)</span><span id="receipt-grand-total" class="text-terracotta"></span>
+          <span id="receipt-total-label">Total Payable on Delivery (COD)</span><span id="receipt-grand-total" class="text-terracotta"></span>
+        </div>
+      </div>
+
+      <div id="receipt-payment-details" class="hidden rounded-2xl border border-charcoal/10 bg-sand/50 p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Online Payment</p>
+            <p id="receipt-payment-method" class="text-sm font-semibold text-charcoal">Online Transfer</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-[10px] font-bold uppercase tracking-wider">Screenshot attached</span>
+        </div>
+        <img id="receipt-payment-screenshot" alt="Attached payment screenshot" class="hidden w-full max-h-56 object-contain rounded-xl border border-charcoal/10 bg-white" />
+      </div>
+
+      <div id="receipt-payment-pending" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 grid place-items-center shrink-0"><i class="fa-solid fa-clock"></i></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold text-amber-900">Payment Pending</p>
+            <p id="receipt-payment-wait-text" class="text-xs text-amber-900/80 leading-relaxed">We received your payment screenshot. Please wait 5 minutes while our team verifies it.</p>
+          </div>
+          <span id="receipt-payment-countdown" class="font-mono text-lg font-bold text-amber-900 tabular-nums shrink-0">05:00</span>
         </div>
       </div>
 

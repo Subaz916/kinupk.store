@@ -72,9 +72,9 @@
       <div id="printable-receipt-card" class="bg-white p-5 sm:p-10 rounded-3xl border border-charcoal/15 shadow-xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal/10 pb-6">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">✓ Order Confirmed &bull; COD Scheduled</span>
-            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Official COD Receipt</h3>
-            <p class="text-xs text-muted mt-1">KINU &bull; Atelier Dispatch Invoice</p>
+            <span id="receipt-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2">✓ Order Confirmed &bull; COD Scheduled</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" id="receipt-title">Official COD Receipt</h3>
+            <p class="text-xs text-muted mt-1" id="receipt-subtitle">KINU &bull; Atelier Dispatch Invoice</p>
           </div>
           <div class="sm:text-right space-y-1">
             <p class="text-xs text-muted uppercase tracking-wider">Order Reference</p>
@@ -106,9 +106,29 @@
         </div>
         <div class="border-t border-charcoal/15 pt-4 space-y-2 text-sm">
           <div class="flex justify-between"><span class="text-muted">Subtotal</span><span id="receipt-subtotal" class="font-medium text-charcoal"></span></div>
-          <div class="flex justify-between"><span class="text-muted">Nationwide COD Delivery</span><span id="receipt-shipping" class="font-medium text-charcoal"></span></div>
+          <div class="flex justify-between"><span class="text-muted" id="receipt-shipping-label">Nationwide COD Delivery</span><span id="receipt-shipping" class="font-medium text-charcoal"></span></div>
           <div class="flex justify-between items-center text-lg font-bold text-charcoal pt-2 border-t border-charcoal/10">
-            <span>Total Payable on Delivery (COD)</span><span id="receipt-grand-total" class="text-terracotta"></span>
+            <span id="receipt-total-label">Total Payable on Delivery (COD)</span><span id="receipt-grand-total" class="text-terracotta"></span>
+          </div>
+        </div>
+        <div id="receipt-payment-details" class="hidden rounded-2xl border border-charcoal/10 bg-sand/50 p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-muted">Online Payment</p>
+              <p id="receipt-payment-method" class="text-sm font-semibold text-charcoal">Online Transfer</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-[10px] font-bold uppercase tracking-wider">Screenshot attached</span>
+          </div>
+          <img id="receipt-payment-screenshot" alt="Attached payment screenshot" class="hidden w-full max-h-56 object-contain rounded-xl border border-charcoal/10 bg-white" />
+        </div>
+        <div id="receipt-payment-pending" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 grid place-items-center shrink-0"><i class="fa-solid fa-clock"></i></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold text-amber-900">Payment Pending</p>
+              <p id="receipt-payment-wait-text" class="text-xs text-amber-900/80 leading-relaxed">We received your payment screenshot. Please wait 5 minutes while our team verifies it.</p>
+            </div>
+            <span id="receipt-payment-countdown" class="font-mono text-lg font-bold text-amber-900 tabular-nums shrink-0">05:00</span>
           </div>
         </div>
         <div class="pt-4 flex flex-col sm:flex-row gap-3">

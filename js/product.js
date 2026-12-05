@@ -2,7 +2,8 @@
       product: null,
       selectedImageIdx: 0,
       selection: {},
-      qty: 1
+      qty: 1,
+      descExpanded: false
     };
 
     function getPDPGroups() {
@@ -825,6 +826,93 @@
     }
 
     let pdpInitialized = false;
+    let pdpOfferTimerId = null;
+    const PDP_OFFER_WINDOW_MS = 2 * 60 * 60 * 1000;
+    const PDP_OFFER_STORAGE_PREFIX = "kinu-offer-deadline-";
+
+    function setupPDPDescription() {
+      const text = document.getElementById("pdp-short-desc");
+      const toggle = document.getElementById("pdp-desc-toggle");
+      if (!text || !toggle) return;
+      pdpState.descExpanded = false;
+
+      const measure = () => {
+        text.classList.remove("is-clamped");
+        const lineHeight = Number.parseFloat(getComputedStyle(text).lineHeight) || 24;
+        const canCollapse = text.scrollHeight > lineHeight * 2 + 2;
+        toggle.classList.toggle("hidden", !canCollapse);
+        toggle.classList.toggle("flex", canCollapse);
+        text.classList.toggle("is-clamped", canCollapse && !pdpState.descExpanded);
+        const label = toggle.querySelector("span");
+        const icon = toggle.querySelector("i");
+        if (label) label.textContent = pdpState.descExpanded ? "Show less" : "Show more";
+        if (icon) icon.classList.toggle("rotate-180", pdpState.descExpanded);
+      };
+
+      toggle.onclick = () => {
+        pdpState.descExpanded = !pdpState.descExpanded;
+        measure();
+      };
+
+      measure();
+      requestAnimationFrame(measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure).catch(() => {});
+    }
+
+    function getPDPOfferDeadline(productId) {
+      const key = PDP_OFFER_STORAGE_PREFIX + String(productId || "default");
+      const now = Date.now();
+      let deadline = 0;
+      try {
+        deadline = Number(localStorage.getItem(key)) || 0;
+      } catch (error) {}
+      if (!deadline || deadline <= now) {
+        deadline = now + PDP_OFFER_WINDOW_MS;
+        try {
+          localStorage.setItem(key, String(deadline));
+        } catch (error) {}
+      }
+      return { key, deadline };
+    }
+
+    function startPDPOfferTimer(productId) {
+      const card = document.getElementById("pdp-offer-timer");
+      if (!card) return;
+      const hoursEl = document.getElementById("pdp-offer-hours");
+      const minutesEl = document.getElementById("pdp-offer-minutes");
+      const secondsEl = document.getElementById("pdp-offer-seconds");
+      const progressEl = document.getElementById("pdp-offer-progress");
+      if (!hoursEl || !minutesEl || !secondsEl) return;
+
+      card.classList.remove("hidden");
+      if (pdpOfferTimerId) clearInterval(pdpOfferTimerId);
+
+      const store = getPDPOfferDeadline(productId);
+      let deadline = store.deadline;
+
+      const pad = (value) => String(value).padStart(2, "0");
+      const tick = () => {
+        let remaining = deadline - Date.now();
+        if (remaining <= 0) {
+          deadline = Date.now() + PDP_OFFER_WINDOW_MS;
+          try {
+            localStorage.setItem(store.key, String(deadline));
+          } catch (error) {}
+          remaining = deadline - Date.now();
+        }
+        const totalSeconds = Math.max(0, Math.ceil(remaining / 1000));
+        hoursEl.textContent = pad(Math.floor(totalSeconds / 3600));
+        minutesEl.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+        secondsEl.textContent = pad(totalSeconds % 60);
+        if (progressEl) {
+          const percent = Math.max(0, Math.min(100, (remaining / PDP_OFFER_WINDOW_MS) * 100));
+          progressEl.style.width = `${percent}%`;
+        }
+      };
+
+      tick();
+      pdpOfferTimerId = setInterval(tick, 1000);
+    }
 
     function updatePDPSearchMetadata(product) {
       document.title = `${product.name} | KINU`;
@@ -874,6 +962,8 @@
       document.getElementById("pdp-title").textContent = product.name;
       document.getElementById("pdp-short-desc").textContent = product.description;
       document.getElementById("pdp-craft-text").textContent = product.description;
+      setupPDPDescription();
+      startPDPOfferTimer(product.id);
 
       const badgeEl = document.getElementById("pdp-badge");
       if (product.inStock === false) {

@@ -105,6 +105,17 @@
             </svg>
           </div>
 
+          <button
+            id="open-spin-btn"
+            type="button"
+            data-spin-trigger
+            aria-label="Spin to win free delivery"
+            title="Spin to win free delivery"
+            class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white grid place-items-center shadow-md ring-1 ring-white/70 hover:scale-105 transition-transform"
+          >
+            <img src="assets/images/spin-wheel.svg" alt="" class="w-7 h-7 sm:w-8 sm:h-8 drop-shadow-sm" />
+          </button>
+
           <!-- Track / My Orders Button -->
           <button
             id="open-orders-btn"
@@ -651,6 +662,13 @@
         </span>
         <span id="drawer-coupon-discount" class="font-semibold text-emerald-700">- Rs. 250</span>
       </div>
+      <div id="drawer-spin-row" class="hidden items-center justify-between text-xs sm:text-sm">
+        <span class="text-muted">
+          Spin reward <span id="drawer-spin-code" class="font-semibold text-charcoal">SPIN7</span>
+          <span class="ml-1 text-[9px] font-bold uppercase tracking-wider text-terracotta bg-terracotta/10 px-1.5 py-0.5 rounded-full">2 hours</span>
+        </span>
+        <span id="drawer-spin-discount" class="font-semibold text-emerald-700">- Rs. 0</span>
+      </div>
       <div class="flex items-center justify-between text-base font-semibold text-charcoal">
         <span>Estimated Total (PKR)</span>
         <span id="cart-subtotal">Rs. 0</span>
@@ -673,10 +691,26 @@
     <span id="toast-message">Added to shopping bag</span>
   </div>
 
+  <div id="spin-wheel-modal" class="spin-modal hidden" role="dialog" aria-modal="true" aria-label="Spin to win free delivery">
+    <div class="spin-card">
+      <button id="spin-close-btn" type="button" class="spin-close" aria-label="Close spin wheel">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="spin-wheel-stage" class="spin-stage">
+        <div class="spin-pointer"></div>
+        <canvas id="spin-wheel-canvas" width="640" height="640" aria-label="Prize wheel"></canvas>
+        <button id="spin-wheel-btn" type="button" class="spin-spin-btn"><span>SPIN</span></button>
+      </div>
+    </div>
+  </div>
+
   <!-- APPLICATION JAVASCRIPT -->
   <script src="js/slider.js"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/spin-wheel.js"></script>
   <script src="js/store.js"></script>
 </body>
 </html>
