@@ -1012,7 +1012,7 @@
       }
       addBtn.addEventListener("click", () => addItemToCart(currentPDPSelection()));
       buyBtn.addEventListener("click", () => {
-        if (product.inStock === false) return;
+        if (!pdpState.product || product.inStock === false) return;
         const selection = currentPDPSelection();
         if (typeof stageBuyNowItem === "function") stageBuyNowItem(selection);
         else addItemToCart(selection);
