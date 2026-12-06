@@ -295,7 +295,7 @@
 
     function startAdminOrdersLive() {
       stopAdminOrdersLive();
-      if (!adminOrdersLiveSince) adminOrdersLiveSince = Date.now() - 5000;
+      if (!adminOrdersLiveSince) adminOrdersLiveSince = Date.now() - 60 * 60 * 1000;
       adminOrdersLiveTimer = window.setInterval(refreshAdminOrdersLive, 500);
       refreshAdminOrdersLive();
     }
@@ -1425,7 +1425,7 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       await storeReady;
-      adminOrdersLiveSince = Date.now() - 5000;
+      adminOrdersLiveSince = Date.now() - 60 * 60 * 1000;
       adminOrdersLiveSeen = new Set(placedOrders.map((order) => order.orderId));
       setupBulkDeleteControls();
       document.querySelectorAll('input[name="admin-delivery-mode"]').forEach((radio) => {

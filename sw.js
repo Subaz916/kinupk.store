@@ -1,7 +1,7 @@
 /* KINU admin push service worker. Scope: site root so admin PWA can receive push. */
 "use strict";
 
-const CACHE_NAME = "kinu-admin-shell-v3";
+const CACHE_NAME = "kinu-admin-shell-v4";
 const ADMIN_URL = "/pages/admin.html";
 const OFFLINE_URL = "/pages/admin.html";
 const PRECACHE = [
@@ -47,6 +47,22 @@ self.addEventListener("fetch", (event) => {
         const cached = await caches.match(request);
         return cached || caches.match(OFFLINE_URL);
       })
+    );
+    return;
+  }
+
+  const path = url.pathname;
+  const networkFirst = request.destination === "script" || request.destination === "style" || /\.(?:js|css|webmanifest)$/.test(path);
+
+  if (networkFirst) {
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+        }
+        return response;
+      }).catch(() => caches.match(request))
     );
     return;
   }
