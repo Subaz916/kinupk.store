@@ -4,7 +4,7 @@
   const PASSWORD_KEY = "kinu-admin-session-password";
   const SW_URL = "../sw.js";
   const SW_SCOPE = "../";
-  const SOUND_URL = "../assets/sounds/money-count.wav";
+  const SOUND_URL = "../shopify_sale_sound.mp3";
 
   const els = {};
   let refreshing = false;

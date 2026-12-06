@@ -1,7 +1,7 @@
 /* KINU admin push service worker. Scope: site root so admin PWA can receive push. */
 "use strict";
 
-const CACHE_NAME = "kinu-admin-shell-v2";
+const CACHE_NAME = "kinu-admin-shell-v3";
 const ADMIN_URL = "/pages/admin.html";
 const OFFLINE_URL = "/pages/admin.html";
 const PRECACHE = [
@@ -16,7 +16,7 @@ const PRECACHE = [
   "/assets/favicons/favicon-v2-192x192.png",
   "/assets/favicons/admin-icon-512.png",
   "/assets/images/admin-notify-icon.svg",
-  "/assets/sounds/money-count.wav"
+  "/shopify_sale_sound.mp3"
 ];
 
 self.addEventListener("install", (event) => {
