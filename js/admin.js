@@ -247,18 +247,80 @@
     let visitorLogs = [];
     let visitorLogsLoading = false;
     let visitorLogsTimer = 0;
+    let adminOrdersLiveTimer = 0;
+    let adminOrdersLiveBusy = false;
+    let adminOrdersLiveSince = 0;
+    let adminOrdersLiveSeen = null;
+
+    function mergeLiveOrders(rows) {
+      if (!Array.isArray(rows) || !rows.length) return false;
+      if (!adminOrdersLiveSeen) adminOrdersLiveSeen = new Set();
+      const localIds = new Set(placedOrders.map((order) => order.orderId));
+      const incoming = [];
+      rows.forEach((row) => {
+        const data = row && row.data;
+        if (!data || typeof data !== "object") return;
+        const orderId = String(data.orderId || row.order_id || "").trim();
+        if (!orderId || localIds.has(orderId) || adminOrdersLiveSeen.has(orderId)) return;
+        const created = Date.parse(row.created_at || data.createdAt || "");
+        if (adminOrdersLiveSince && Number.isFinite(created) && created < adminOrdersLiveSince) return;
+        incoming.push(Object.assign({}, data, { orderId }));
+        adminOrdersLiveSeen.add(orderId);
+      });
+      if (!incoming.length) return false;
+      placedOrders = incoming.concat(placedOrders);
+      return true;
+    }
+
+    async function refreshAdminOrdersLive() {
+      if (!adminUnlocked || document.hidden || adminOrdersLiveBusy) return;
+      if (!window.KINUSUPA || !window.KINUSUPA.isReady()) return;
+      adminOrdersLiveBusy = true;
+      try {
+        const since = new Date(Math.max(0, adminOrdersLiveSince - 2000)).toISOString();
+        const rows = await window.KINUSUPA.raw("GET", "orders", {
+          query: `select=order_id,data,created_at&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=50`
+        });
+        if (mergeLiveOrders(rows || [])) {
+          renderDashboard();
+          renderAdminOrders();
+          if (activeAdminTab === "analytics") renderAnalyticsTab();
+        }
+      } catch (error) {
+        adminOrdersLiveBusy = false;
+        return;
+      }
+      adminOrdersLiveBusy = false;
+    }
+
+    function startAdminOrdersLive() {
+      stopAdminOrdersLive();
+      if (!adminOrdersLiveSince) adminOrdersLiveSince = Date.now() - 5000;
+      adminOrdersLiveTimer = window.setInterval(refreshAdminOrdersLive, 500);
+      refreshAdminOrdersLive();
+    }
+
+    function stopAdminOrdersLive() {
+      if (adminOrdersLiveTimer) clearInterval(adminOrdersLiveTimer);
+      adminOrdersLiveTimer = 0;
+      adminOrdersLiveBusy = false;
+    }
+
+    window.KinuAdminOrdersLive = { refresh: refreshAdminOrdersLive };
 
     function unlockAdmin() {
       adminUnlocked = true;
       document.getElementById("admin-login").classList.add("hidden");
       document.getElementById("admin-shell").classList.remove("hidden");
       renderAllAdmin();
+      startAdminOrdersLive();
       if (window.KinuAdminNotifications) window.KinuAdminNotifications.onAdminUnlocked();
     }
 
     function lockAdmin() {
       adminUnlocked = false;
       stopVisitorLogsPolling();
+      stopAdminOrdersLive();
       try { sessionStorage.removeItem("kinu-admin-session-password"); } catch (error) {}
       document.getElementById("admin-shell").classList.add("hidden");
       document.getElementById("admin-login").classList.remove("hidden");
@@ -1363,6 +1425,8 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       await storeReady;
+      adminOrdersLiveSince = Date.now() - 5000;
+      adminOrdersLiveSeen = new Set(placedOrders.map((order) => order.orderId));
       setupBulkDeleteControls();
       document.querySelectorAll('input[name="admin-delivery-mode"]').forEach((radio) => {
         radio.addEventListener("change", syncDeliveryModeFields);

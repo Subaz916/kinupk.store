@@ -250,6 +250,9 @@
     if (data.type === "KINU_PUSH_RECEIVED") {
       playSound();
       if (typeof showToast === "function") showToast(data.orderId ? "New order received: " + data.orderId : "New order received.");
+      window.setTimeout(() => {
+        if (window.KinuAdminOrdersLive) window.KinuAdminOrdersLive.refresh();
+      }, 500);
       refreshStatus();
     }
     if (data.type === "KINU_PUSH_SUBSCRIPTION_CHANGED" && data.subscription) {
