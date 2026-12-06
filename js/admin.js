@@ -253,11 +253,13 @@
       document.getElementById("admin-login").classList.add("hidden");
       document.getElementById("admin-shell").classList.remove("hidden");
       renderAllAdmin();
+      if (window.KinuAdminNotifications) window.KinuAdminNotifications.onAdminUnlocked();
     }
 
     function lockAdmin() {
       adminUnlocked = false;
       stopVisitorLogsPolling();
+      try { sessionStorage.removeItem("kinu-admin-session-password"); } catch (error) {}
       document.getElementById("admin-shell").classList.add("hidden");
       document.getElementById("admin-login").classList.remove("hidden");
     }
@@ -1371,6 +1373,7 @@
         e.preventDefault();
         const input = document.getElementById("admin-password-input").value;
         if (await verifyAdminPassword(input)) {
+          try { sessionStorage.setItem("kinu-admin-session-password", input); } catch (error) {}
           document.getElementById("admin-password-input").value = "";
           unlockAdmin();
         } else {
@@ -1513,6 +1516,7 @@
             return;
           }
           await setAdminPassword(newPassword);
+          try { sessionStorage.setItem("kinu-admin-session-password", newPassword); } catch (error) {}
           document.getElementById("admin-old-password").value = "";
           document.getElementById("admin-new-password").value = "";
         }
