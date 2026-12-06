@@ -74,15 +74,9 @@
     };
 
     const DEFAULT_DELIVERY_SETTINGS = {
-      mode: "charge",
-      charge: 250,
+      mode: "free",
+      charge: 0,
       freeThreshold: 0
-    };
-    const AUTO_FREE_DELIVERY_COUPON = {
-      code: "KINUFREE",
-      label: "Free Delivery Coupon",
-      auto: true,
-      removable: false
     };
     const SPIN_REWARD_STORAGE_KEY = "kinu-spin-reward-v3";
     const SPIN_REWARD_TTL_MS = 24 * 60 * 60 * 1000;
@@ -136,12 +130,6 @@
       } catch (error) {}
     }
 
-    function getAppliedDeliveryCoupon(subtotal) {
-      const delivery = getDeliverySettings();
-      if (subtotal <= 0 || delivery.mode === "free") return null;
-      if (delivery.charge <= 0) return null;
-      return { ...AUTO_FREE_DELIVERY_COUPON, amount: delivery.charge };
-    }
 
     const BUSINESS_WHATSAPP_NUMBER = "+92 335 0060190";
     const DEFAULT_ADMIN_PASSWORD = "arslanadmin";
@@ -624,11 +612,14 @@
     let complaints = [];
     let lastComplaintId = "";
     let onCartChanged = null;
+    const BUY_NOW_STORAGE_KEY = "kinu-buy-now-item";
+    const BUY_NOW_STORAGE_TTL_MS = 10 * 60 * 1000;
 
 
     function saveCart() {
-      persistStore();
+      const persisted = persistStore();
       notifyCartChanged();
+      return persisted;
     }
 
     function nextOrderSequence(year) {
@@ -1212,8 +1203,67 @@
       const existing = cart.find((item) => item.key === newItem.key);
       if (existing) existing.qty += newItem.qty;
       else cart.push({ ...newItem });
-      saveCart();
       showToast(`Added "${newItem.name}" (${formatPKR(newItem.unitPrice)}) to bag`);
+      return saveCart();
+    }
+
+    function stageBuyNowItem(item) {
+      if (!item || !item.key) return;
+      try {
+        sessionStorage.setItem(BUY_NOW_STORAGE_KEY, JSON.stringify({ ...item, __stagedAt: Date.now() }));
+      } catch (error) {}
+    }
+
+    function readPendingBuyNowItem() {
+      let raw = null;
+      try {
+        raw = sessionStorage.getItem(BUY_NOW_STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+      if (!raw) return null;
+      try {
+        const item = JSON.parse(raw);
+        const stagedAt = Number(item && item.__stagedAt) || 0;
+        if (stagedAt && Date.now() - stagedAt > BUY_NOW_STORAGE_TTL_MS) {
+          try { sessionStorage.removeItem(BUY_NOW_STORAGE_KEY); } catch (removeError) {}
+          return null;
+        }
+        if (item && item.__stagedAt) delete item.__stagedAt;
+        return item && item.key ? item : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function applyPendingBuyNowItemToCart(item) {
+      if (!item) return false;
+      const sourceProduct = PRODUCTS.find((product) => product.id === Number(item.id));
+      if (sourceProduct && sourceProduct.inStock === false) return false;
+      const qty = Math.max(1, Number(item.qty) || 1);
+      const existing = cart.find((entry) => entry.key === item.key);
+      if (existing) existing.qty = Math.max(existing.qty, qty);
+      else cart.push({ ...item, qty });
+      return true;
+    }
+
+    function previewPendingBuyNowItem() {
+      return applyPendingBuyNowItemToCart(readPendingBuyNowItem());
+    }
+
+    function resumePendingBuyNowItem() {
+      const item = readPendingBuyNowItem();
+      if (!item) return Promise.resolve(false);
+      if (!applyPendingBuyNowItemToCart(item)) {
+        const sourceProduct = PRODUCTS.find((product) => product.id === Number(item.id));
+        if (sourceProduct && sourceProduct.inStock === false) showToast(`${sourceProduct.name} is out of stock.`);
+        try { sessionStorage.removeItem(BUY_NOW_STORAGE_KEY); } catch (removeError) {}
+        return Promise.resolve(false);
+      }
+      return saveCart().then(() => {
+        try { sessionStorage.removeItem(BUY_NOW_STORAGE_KEY); } catch (removeError) {}
+        return true;
+      });
     }
 
     function updateCartQty(index, delta) {
@@ -1240,9 +1290,9 @@
       FREE_SHIPPING_THRESHOLD = delivery.freeThreshold;
       COD_SHIPPING_FEE = delivery.charge;
       const shippingBeforeCoupon = subtotal === 0 || delivery.mode === "free" ? 0 : delivery.charge;
-      const coupon = shippingBeforeCoupon > 0 ? getAppliedDeliveryCoupon(subtotal) : null;
-      const couponDiscount = coupon ? Math.min(shippingBeforeCoupon, Number(coupon.amount) || 0) : 0;
-      const shipping = Math.max(0, shippingBeforeCoupon - couponDiscount);
+      const coupon = null;
+      const couponDiscount = 0;
+      const shipping = shippingBeforeCoupon;
       const spinCoupon = getActiveSpinCoupon();
       let spinDiscount = 0;
       if (spinCoupon && subtotal > 0) {

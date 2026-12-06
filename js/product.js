@@ -1013,7 +1013,9 @@
       addBtn.addEventListener("click", () => addItemToCart(currentPDPSelection()));
       buyBtn.addEventListener("click", () => {
         if (product.inStock === false) return;
-        addItemToCart(currentPDPSelection());
+        const selection = currentPDPSelection();
+        if (typeof stageBuyNowItem === "function") stageBuyNowItem(selection);
+        else addItemToCart(selection);
         window.location.href = "../pages/checkout.html";
       });
 

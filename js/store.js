@@ -448,9 +448,9 @@
       if (couponRowEl) couponRowEl.style.display = coupon ? "flex" : "none";
       if (couponCodeEl) couponCodeEl.textContent = coupon ? coupon.code : "";
       if (couponDiscountEl) couponDiscountEl.textContent = coupon ? `- ${formatPKR(couponDiscount)}` : "";
-      if (spinRowEl) spinRowEl.style.display = spinCoupon && subtotal > 0 ? "flex" : "none";
+      if (spinRowEl) spinRowEl.style.display = spinCoupon && spinDiscount > 0 ? "flex" : "none";
       if (spinCodeEl) spinCodeEl.textContent = spinCoupon ? spinCoupon.code : "";
-      if (spinDiscountEl) spinDiscountEl.textContent = spinCoupon ? (spinDiscount > 0 ? `- ${formatPKR(spinDiscount)}` : spinCoupon.label) : "";
+      if (spinDiscountEl) spinDiscountEl.textContent = spinCoupon && spinDiscount > 0 ? `- ${formatPKR(spinDiscount)}` : "";
       subtotalEl.textContent = formatPKR(grandTotal);
       checkoutBtn.disabled = cart.length === 0;
 

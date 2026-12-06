@@ -212,18 +212,25 @@
       if (couponRowEl) couponRowEl.style.display = coupon ? "flex" : "none";
       if (couponCodeEl) couponCodeEl.textContent = coupon ? coupon.code : "";
       if (couponDiscountEl) couponDiscountEl.textContent = coupon ? `- ${formatPKR(couponDiscount)}` : "";
-      if (spinRowEl) spinRowEl.style.display = spinCoupon && subtotal > 0 ? "flex" : "none";
+      if (spinRowEl) spinRowEl.style.display = spinCoupon && spinDiscount > 0 ? "flex" : "none";
       if (spinCodeEl) spinCodeEl.textContent = spinCoupon ? spinCoupon.code : "";
-      if (spinDiscountEl) spinDiscountEl.textContent = spinCoupon ? (spinDiscount > 0 ? `- ${formatPKR(spinDiscount)}` : spinCoupon.label) : "";
+      if (spinDiscountEl) spinDiscountEl.textContent = spinCoupon && spinDiscount > 0 ? `- ${formatPKR(spinDiscount)}` : "";
       document.getElementById("checkout-grand-total").textContent = formatPKR(grandTotal);
       renderOnlinePaymentAccount();
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
       await storeReady;
+      if (typeof previewPendingBuyNowItem === "function") previewPendingBuyNowItem();
       renderCheckoutSummary();
       updateCheckoutPaymentUI();
-      if (!storeHydrated) onStoreUpdated(renderCheckoutSummary);
+      const finishCheckoutHydration = async () => {
+        if (typeof resumePendingBuyNowItem === "function") await resumePendingBuyNowItem();
+        renderCheckoutSummary();
+        updateCheckoutPaymentUI();
+      };
+      if (storeHydrated) finishCheckoutHydration();
+      else onStoreUpdated(finishCheckoutHydration);
 
       const phoneInput = document.getElementById("cod-phone");
       phoneInput.addEventListener("input", (e) => {
